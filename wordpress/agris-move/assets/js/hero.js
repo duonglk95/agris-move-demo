@@ -373,18 +373,33 @@
     g.addColorStop(0, `rgba(3,22,17,${0.55 * a})`); g.addColorStop(0.62, `rgba(3,22,17,${0.4 * a})`); g.addColorStop(1, "rgba(3,22,17,0)");
     ctx.fillStyle = g; ctx.fillRect(-w / 2, -w / 2, w, w); ctx.restore();
   }
+  const CANVAS_FILTER = (() => { try { const c = document.createElement("canvas").getContext("2d"); c.filter = "blur(2px)"; return c.filter === "blur(2px)"; } catch (e) { return false; } })();
+  const SCR = document.createElement("canvas");
   function sceneLine(text, cx, yb, tIn, tOut, tt, glow) {
     const r = eo(prog(tt, tIn, tIn + 0.8)), out = prog(tt, tOut - 0.8, tOut);
     if (r <= 0 || out >= 1) return;
     ctx.save();
     ctx.font = TFONT(); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     const w = ctx.measureText(text).width, x0 = cx - w / 2;
-    // exit: the line drifts a little ahead and fades out (one copy only: ghost trails and canvas blur
-    // looked like garbled overlapping text, and Safari has no ctx.filter)
-    const go = ss(out), dx = 48 * go, fade = 1 - go;
-    ctx.fillStyle = "#ffffff"; ctx.shadowColor = `rgba(${glow},.55)`; ctx.shadowBlur = 14;   // a light glow, no dark backing
-    ctx.globalAlpha = Math.min(1, r * 1.6) * fade;
-    ctx.fillText(text, x0 + dx + (1 - r) * -24, yb);
+    // exit: the line flies straight ahead, leaves a blurred trail and blurs away.
+    // Chrome/Edge/Firefox blur with ctx.filter; Safari has no ctx.filter, so the blur is drawn as the text's
+    // own shadow (text pushed off-canvas, shadow offset back into place) – same look, no sharp ghost copies.
+    const go = out * out, dx = 260 * go, fade = 1 - ss(out);
+    const soft = (str, x, y, blur, alpha) => {
+      if (blur < 0.3) { ctx.shadowColor = `rgba(${glow},.55)`; ctx.shadowBlur = 14; ctx.shadowOffsetX = 0; ctx.globalAlpha = alpha; ctx.fillText(str, x, y); return; }
+      if (CANVAS_FILTER) { ctx.filter = `blur(${blur.toFixed(2)}px)`; ctx.shadowBlur = 14; ctx.shadowOffsetX = 0; ctx.globalAlpha = alpha; ctx.fillText(str, x, y); ctx.filter = "none"; return; }
+      // no ctx.filter (Safari): draw the text small on a scratch canvas and scale it back up – the
+      // upscale smooths it into a blur of about the same strength
+      const k = 1 + blur / 1.4, w = ctx.measureText(str).width, pad = 24, sz = parseFloat(ctx.font.match(/(\d+(?:\.\d+)?)px/)[1]);
+      const W = Math.ceil((w + pad * 2) / k), Hh = Math.ceil((sz * 1.6 + pad * 2) / k);
+      SCR.width = W; SCR.height = Hh; const c = SCR.getContext("2d");
+      c.font = ctx.font; c.fillStyle = "#ffffff"; c.textBaseline = "alphabetic"; c.setTransform(1 / k, 0, 0, 1 / k, 0, 0); c.fillText(str, pad, pad + sz * 1.15);
+      ctx.shadowBlur = 0; ctx.globalAlpha = alpha; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(SCR, 0, 0, W, Hh, x - pad, y - pad - sz * 1.15, W * k, Hh * k);
+    };
+    ctx.fillStyle = "#ffffff";
+    if (out > 0) for (let g = 3; g >= 1; g--) soft(text, x0 + dx - g * 34 * out, yb, CANVAS_FILTER ? 0 : 2.5 + 3 * go, 0.18 * fade * Math.min(1, out * 4) / g);
+    soft(text, x0 + dx, yb, out > 0 ? 7 * go : 0, Math.min(1, r * 1.6) * fade);
     ctx.restore();
   }
   function skyText(tt) {
