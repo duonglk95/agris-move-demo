@@ -201,7 +201,9 @@ add_action( 'admin_menu', function () {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<?php wp_nonce_field( 'agm_yt_import' ); ?><input type="hidden" name="action" value="agm_yt_import">
 			<input type="url" name="url" class="regular-text" required placeholder="https://www.youtube.com/playlist?list=…"> <button class="button button-primary">Nhập</button>
-		</form></div>
+		</form>
+		<?php if ( current_user_can( 'manage_options' ) ) : ?><p style="margin-top:2em"><a id="agm-setup-1129" class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=agm_setup_1129' ), 'agm_setup_1129' ) ); ?>">Chạy thiết lập nội dung 29/11</a></p><?php endif; ?>
+		</div>
 		<?php
 	} );
 } );
