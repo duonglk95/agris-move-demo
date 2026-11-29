@@ -231,3 +231,23 @@ document.addEventListener("click", (e) => {
   f.allowFullscreen = true;
   b.appendChild(f);
 });
+
+/* Townhall: questions & feedback form */
+(() => {
+  const f = document.querySelector("[data-th]"); if (!f || !window.AGT) return;
+  const msg = f.querySelector(".tk-msg"), nameRow = f.querySelector("[data-th-name]"), cnt = f.querySelector("[data-count]");
+  f.elements.anon.addEventListener("change", e => { nameRow.hidden = e.target.checked; });
+  f.elements.message.addEventListener("input", e => { cnt.textContent = e.target.value.length + "/1500"; });
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = f.querySelector("button[type=submit]"), say = (t, ok) => { msg.textContent = t; msg.hidden = false; msg.classList.toggle("ok", !!ok); };
+    if (f.elements.message.value.trim().length < 5) { say("Bạn viết nội dung ý kiến nhé."); return; }
+    btn.disabled = true; btn.textContent = "Đang gửi…";
+    const fd = new FormData(f); fd.append("action", "agm_th"); fd.append("nonce", AGT.nonce);
+    try {
+      const d = await fetch(AGT.ajax, { method: "POST", body: fd }).then(r => r.json());
+      if (d.success) { f.reset(); nameRow.hidden = true; cnt.textContent = "0/1500"; say(d.data.message, true); } else say((d.data && d.data.message) || "Chưa gửi được, bạn thử lại nhé.");
+    } catch (x) { say("Mạng đang chập chờn, bạn thử lại nhé."); }
+    btn.disabled = false; btn.textContent = "Gửi ý kiến";
+  });
+})();

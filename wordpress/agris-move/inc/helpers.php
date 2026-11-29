@@ -222,6 +222,8 @@ function agm_footer_sitemap() {
 	$more = array( array( 'Trang chủ', home_url( '/' ) ) );
 	if ( $ev = agm_page_by_template( 'page-events.php' ) ) { $more[] = array( 'Sự kiện', $ev ); }
 	$more[] = array( 'Podcast', agm_podcast_url() );
+	$th = agm_page_by_template( 'page-townhall.php' );
+	if ( $th ) { $more[] = array( 'Townhall – Câu hỏi & góp ý', $th ); }
 	$more[] = array( 'Bản tin', home_url( '/#ban-tin' ) );
 	$cols[] = array( 'Khám phá', $more );
 	echo '<div class="foot-map">';

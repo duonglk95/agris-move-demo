@@ -918,3 +918,13 @@ a.ph-item:hover img { transform: scale(1.04); }
 .pc-dlg .pc-opt img { aspect-ratio: auto; outline: 0; border-radius: 0; }
 .pit-hint { display: block; margin-top: 6px; font-size: 14px; font-weight: 600; color: #0b6b3a; }
 .page-template-page-pitcrew .tk-hero h1.gt { font-size: clamp(34px, 5.2vw, 68px); max-width: 15ch; }
+
+/* Townhall */
+.th-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.th-tips { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 8px; color: #4a5d50; line-height: 1.55; }
+.th-anon { display: flex !important; align-items: center; gap: 10px; font-weight: 600; }
+.th-anon input { width: 20px; height: 20px; accent-color: var(--green); }
+.th-form .tk-msg.ok { color: #0b6b3a; }
+@media (max-width: 860px) { .th-wrap { grid-template-columns: 1fr; } }
+.th-form .tk-msg:not(.ok) { color: #b4232a; }
+.th-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } .th-form legend { padding: 0; margin-bottom: 8px; font-weight: 700; }

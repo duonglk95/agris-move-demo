@@ -16,6 +16,7 @@ require get_template_directory() . '/inc/thanks.php';
 require get_template_directory() . '/inc/minisite.php';
 require get_template_directory() . '/inc/pitcrew.php';
 require get_template_directory() . '/inc/apply.php';
+require get_template_directory() . '/inc/townhall.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
