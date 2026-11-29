@@ -154,6 +154,7 @@
       pcForm.querySelector("[data-pc-open]").addEventListener("click", () => dlg.showModal());
       dlg.querySelector("[data-pc-close]").addEventListener("click", () => dlg.close());
       dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+      cv.addEventListener("click", () => { if (!photo) dlg.showModal(); });
       dlg.querySelector("[name=pcfile]").addEventListener("change", pickFile);
       dlg.addEventListener("change", e => { if (e.target.name === "photo") pick(); });
     }

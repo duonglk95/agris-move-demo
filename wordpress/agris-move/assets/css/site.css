@@ -928,3 +928,7 @@ a.ph-item:hover img { transform: scale(1.04); }
 @media (max-width: 860px) { .th-wrap { grid-template-columns: 1fr; } }
 .th-form .tk-msg:not(.ok) { color: #b4232a; }
 .th-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } .th-form legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+.pc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.pc-actions .btn { flex: 1 1 180px; justify-content: center; }
+.pc-actions .pc-cur { display: none !important; }
+.pc-actions { width: 100%; flex-wrap: nowrap; } .pc-actions .btn { flex: 1 1 0; min-width: 0; margin: 0; }
