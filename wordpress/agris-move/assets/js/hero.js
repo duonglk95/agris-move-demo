@@ -373,7 +373,9 @@
     g.addColorStop(0, `rgba(3,22,17,${0.55 * a})`); g.addColorStop(0.62, `rgba(3,22,17,${0.4 * a})`); g.addColorStop(1, "rgba(3,22,17,0)");
     ctx.fillStyle = g; ctx.fillRect(-w / 2, -w / 2, w, w); ctx.restore();
   }
-  const CANVAS_FILTER = (() => { try { const c = document.createElement("canvas").getContext("2d"); c.filter = "blur(2px)"; return c.filter === "blur(2px)"; } catch (e) { return false; } })();
+  // Blur is drawn the same way in every browser (scratch canvas, see soft()): Safari reports ctx.filter as
+  // settable but ignores it, which left sharp overlapping copies of the caption.
+  const CANVAS_FILTER = false;
   const SCR = document.createElement("canvas");
   function sceneLine(text, cx, yb, tIn, tOut, tt, glow) {
     const r = eo(prog(tt, tIn, tIn + 0.8)), out = prog(tt, tOut - 0.8, tOut);

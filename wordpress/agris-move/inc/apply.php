@@ -147,7 +147,7 @@ add_action( 'admin_post_agm_hs_csv', function () {
 
 add_action( 'wp_enqueue_scripts', function () {
 	if ( is_page_template( 'page-top50-apply.php' ) ) {
-		wp_enqueue_script( 'agm-apply', get_template_directory_uri() . '/assets/js/apply.js', array( 'agm-site' ), AGM_VER, true );
+		wp_enqueue_script( 'agm-apply', get_template_directory_uri() . '/assets/js/apply.js', array( 'agm-site' ), agm_asset_ver( '/assets/js/apply.js' ), true );
 		wp_localize_script( 'agm-apply', 'AGA', array( 'ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'agm_apply' ), 'maxVideo' => min( wp_max_upload_size(), 200 * MB_IN_BYTES ) ) );
 	}
 } );

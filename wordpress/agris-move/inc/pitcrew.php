@@ -188,7 +188,7 @@ add_action( 'admin_post_agm_pit_csv', function () {
 
 add_action( 'wp_enqueue_scripts', function () {
 	if ( is_page_template( 'page-pitcrew.php' ) ) {
-		wp_enqueue_script( 'agm-pit', get_template_directory_uri() . '/assets/js/pitcrew.js', array( 'agm-site' ), AGM_VER, true );
+		wp_enqueue_script( 'agm-pit', get_template_directory_uri() . '/assets/js/pitcrew.js', array( 'agm-site' ), agm_asset_ver( '/assets/js/pitcrew.js' ), true );
 		wp_localize_script( 'agm-pit', 'AGP', array( 'ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'agm_pit' ), 'tags' => AGM_HASHTAGS ) );
 	}
 } );

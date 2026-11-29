@@ -148,7 +148,7 @@ add_action( 'customize_register', function ( $wp ) {
 add_action( 'wp_enqueue_scripts', function () {
 	if ( is_page_template( array( 'page-contest.php', 'page-postcard.php', 'page-avatar.php', 'page-event-hub.php' ) ) ) {
 		$uri = get_template_directory_uri() . '/assets';
-		wp_enqueue_script( 'agm-studio', $uri . '/js/studio.js', array( 'agm-site' ), AGM_VER, true );
+		wp_enqueue_script( 'agm-studio', $uri . '/js/studio.js', array( 'agm-site' ), agm_asset_ver( '/assets/js/studio.js' ), true );
 		wp_localize_script( 'agm-studio', 'AGS', array(
 			'ajax'     => admin_url( 'admin-ajax.php' ),
 			'nonce'    => wp_create_nonce( 'agm_contest' ),
