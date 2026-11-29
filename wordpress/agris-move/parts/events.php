@@ -16,10 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         <<?php echo $tag; // phpcs:ignore ?> class="ev-live"<?php echo $e['url'] ? ' href="' . esc_url( $e['url'] ) . '"' : ''; // phpcs:ignore ?>>
           <div class="ev-img"><?php if ( $e['img'] ) : ?><img src="<?php echo esc_url( $e['img'] ); ?>" alt=""><?php endif; ?></div>
           <div class="ev-body">
-            <span class="ev-pill live">Đang diễn ra</span>
             <h4><?php echo esc_html( $e['title'] ); ?></h4>
-            <p class="ev-meta">Đến <?php echo esc_html( wp_date( 'd/m/Y', $e['end'] ) ); ?><?php echo $e['place'] ? ' · ' . esc_html( $e['place'] ) : ''; ?></p>
-            <?php if ( $e['count'] ) : ?><p class="ev-meta"><?php echo esc_html( number_format_i18n( $e['count'] ) ); ?> lời cảm ơn đã lên tường</p><?php endif; ?>
             <?php if ( $e['url'] ) : ?><span class="btn">Tham gia <?php echo agm_arrow( 'chev' ); // phpcs:ignore ?></span><?php endif; ?>
           </div>
         </<?php echo $tag; // phpcs:ignore ?>>
