@@ -3,7 +3,7 @@
 if ( ! defined( "ABSPATH" ) ) { exit( "Include this from a script that loaded wp-load.php first.\n" ); }
 $pit = get_posts( array( 'post_type' => 'page', 'meta_key' => '_wp_page_template', 'meta_value' => 'page-pitcrew.php', 'fields' => 'ids', 'numberposts' => 1 ) );
 $ev = array(
-	array( 'Mở đăng ký Trạm sạc năng lượng', '2026-12-01T08:00', '2026-12-05T23:59', '', '', '1', $pit ? $pit[0] : 0 ),
+	array( 'Mở đăng ký Trạm sạc năng lượng', '2026-12-01T08:00', '2026-12-08T23:59', '', '', '1', $pit ? $pit[0] : 0 ),
 	array( 'CocoNext', '2026-12-12T00:00', '', '1', '', '1', 0 ),
 	array( 'Christmas Holiday', '2026-12-25T00:00', '', '1', '', '', 0 ),
 	array( 'Year-end Appreciation – Ngày làm việc cuối năm', '2026-12-31T00:00', '', '1', '', '', 0 ),

@@ -169,3 +169,87 @@ add_action( 'save_post_podcast', function ( $id, $post ) {
 		wp_update_post( array( 'ID' => $id, 'post_title' => $t ) );
 	}
 }, 30, 2 );
+
+/* ---------- Podcast: import a YouTube playlist (admin) ----------
+ * AgriS-thing → "Nhập playlist YouTube": reads the playlist RSS (latest 15 videos), adds the ones not yet
+ * on the site, newest first. Titles come from YouTube. */
+function agm_yt_import_playlist( $list ) {
+	$list = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $list );
+	if ( ! $list ) { return new WP_Error( 'list', 'Thiếu mã playlist.' ); }
+	$r = wp_remote_get( 'https://www.youtube.com/feeds/videos.xml?playlist_id=' . $list, array( 'timeout' => 20 ) );
+	if ( is_wp_error( $r ) || 200 !== wp_remote_retrieve_response_code( $r ) ) { return new WP_Error( 'fetch', 'Không đọc được playlist (playlist phải ở chế độ công khai).' ); }
+	if ( ! preg_match_all( '~<entry>.*?<yt:videoId>([A-Za-z0-9_-]{11})</yt:videoId>.*?<title>(.*?)</title>.*?<published>(.*?)</published>~s', wp_remote_retrieve_body( $r ), $m, PREG_SET_ORDER ) ) {
+		return new WP_Error( 'empty', 'Playlist không có video.' );
+	}
+	$added = 0;
+	foreach ( $m as $v ) {
+		$url = 'https://www.youtube.com/watch?v=' . $v[1];
+		$dup = get_posts( array( 'post_type' => 'podcast', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_query' => array( array( 'key' => '_agm_video', 'value' => $v[1], 'compare' => 'LIKE' ) ) ) );
+		if ( $dup ) { continue; }
+		$id = wp_insert_post( array( 'post_type' => 'podcast', 'post_status' => 'publish', 'post_title' => sanitize_text_field( html_entity_decode( $v[2], ENT_QUOTES, 'UTF-8' ) ), 'post_date' => get_date_from_gmt( gmdate( 'Y-m-d H:i:s', strtotime( $v[3] ) ) ) ) );
+		if ( $id ) { update_post_meta( $id, '_agm_video', $url ); $added++; }
+	}
+	return $added;
+}
+add_action( 'admin_menu', function () {
+	add_submenu_page( 'edit.php?post_type=podcast', 'Nhập playlist YouTube', 'Nhập playlist YouTube', 'edit_posts', 'agm-yt-import', function () {
+		$msg = isset( $_GET['agm_msg'] ) ? sanitize_text_field( wp_unslash( $_GET['agm_msg'] ) ) : '';
+		?>
+		<div class="wrap"><h1>Nhập playlist YouTube</h1>
+		<?php if ( $msg ) : ?><div class="notice notice-info"><p><?php echo esc_html( $msg ); ?></p></div><?php endif; ?>
+		<p>Dán link playlist công khai. Hệ thống thêm các video chưa có (tối đa 15 video mới nhất của playlist), tiêu đề lấy từ YouTube.</p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<?php wp_nonce_field( 'agm_yt_import' ); ?><input type="hidden" name="action" value="agm_yt_import">
+			<input type="url" name="url" class="regular-text" required placeholder="https://www.youtube.com/playlist?list=…"> <button class="button button-primary">Nhập</button>
+		</form></div>
+		<?php
+	} );
+} );
+add_action( 'admin_post_agm_yt_import', function () {
+	if ( ! current_user_can( 'edit_posts' ) ) { wp_die( 'Không có quyền.' ); }
+	check_admin_referer( 'agm_yt_import' );
+	$url = esc_url_raw( wp_unslash( $_POST['url'] ?? '' ) );
+	parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $q );
+	$n   = agm_yt_import_playlist( $q['list'] ?? '' );
+	$msg = is_wp_error( $n ) ? $n->get_error_message() : sprintf( 'Đã thêm %d video.', $n );
+	wp_safe_redirect( add_query_arg( 'agm_msg', rawurlencode( $msg ), admin_url( 'edit.php?post_type=podcast&page=agm-yt-import' ) ) );
+	exit;
+} );
+
+/* One-off content setup for 29/11 (events, videos, Trạm sạc page). Admin only; safe to run twice. */
+add_action( 'admin_post_agm_setup_1129', function () {
+	if ( ! current_user_can( 'manage_options' ) ) { wp_die( 'Không có quyền.' ); }
+	check_admin_referer( 'agm_setup_1129' );
+	$out = array();
+	$pit = get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'meta_key' => '_wp_page_template', 'meta_value' => 'page-pitcrew.php', 'numberposts' => 1 ) );
+	if ( $pit ) {
+		wp_update_post( array( 'ID' => $pit[0]->ID, 'post_title' => 'Đăng ký Trạm sạc năng lượng', 'post_content' => '<p>Cùng đoàn HO ghé các Trạm sạc năng lượng tại nhà máy và vùng nguyên liệu, tiếp sức cho đồng đội trong mùa Vào vụ. Chọn tuyến bạn muốn đi và gửi đăng ký, ban tổ chức sẽ xét chọn và báo kết quả tới bạn.</p>' ) );
+		$out[] = 'page';
+	}
+	set_theme_mod( 'agm_pit_deadline', '2026-12-08' );
+	$ev = array(
+		array( 'Mở đăng ký Trạm sạc năng lượng', '2026-12-01T08:00', '2026-12-08T23:59', '', '1', $pit ? $pit[0]->ID : 0 ),
+		array( 'CocoNext', '2026-12-12T00:00', '', '1', '1', 0 ),
+		array( 'Christmas Holiday', '2026-12-25T00:00', '', '1', '', 0 ),
+		array( 'Year-end Appreciation – Ngày làm việc cuối năm', '2026-12-31T00:00', '', '1', '', 0 ),
+	);
+	foreach ( $ev as $e ) {
+		$have = get_posts( array( 'post_type' => 'su_kien', 'post_status' => 'any', 'title' => $e[0], 'numberposts' => 1, 'fields' => 'ids' ) );
+		$id   = $have ? $have[0] : wp_insert_post( array( 'post_type' => 'su_kien', 'post_status' => 'publish', 'post_title' => $e[0] ) );
+		foreach ( array( '_agm_at' => $e[1], '_agm_end' => $e[2], '_agm_allday' => $e[3], '_agm_key' => $e[4], '_agm_page' => $e[5], '_agm_place' => '' ) as $k => $v ) { update_post_meta( $id, $k, $v ); }
+		$out[] = 'ev' . $id;
+	}
+	$n = agm_yt_import_playlist( 'PLRKL3o1Gy5EdvhU19aLGAgtKYX1r_csaT' );
+	$out[] = 'playlist:' . ( is_wp_error( $n ) ? $n->get_error_message() : $n );
+	$t = time() + 120;   // the two featured videos go on top
+	foreach ( array( '7yWL5eTpTF4', 'sIuBsZZcvm0' ) as $i => $vid ) {
+		$have = get_posts( array( 'post_type' => 'podcast', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_query' => array( array( 'key' => '_agm_video', 'value' => $vid, 'compare' => 'LIKE' ) ) ) );
+		$url  = 'https://www.youtube.com/watch?v=' . $vid;
+		$id   = $have ? $have[0] : wp_insert_post( array( 'post_type' => 'podcast', 'post_status' => 'publish', 'post_title' => 'Video AgriS' ) );
+		update_post_meta( $id, '_agm_video', $url );
+		$title = agm_yt_title( $url );
+		wp_update_post( array( 'ID' => $id, 'post_date' => wp_date( 'Y-m-d H:i:s', $t - $i * 60 ), 'post_title' => $title ? $title : get_the_title( $id ) ) );
+		$out[] = 'v' . $id;
+	}
+	wp_die( esc_html( implode( ' | ', $out ) ) );
+} );
