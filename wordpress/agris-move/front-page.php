@@ -76,8 +76,8 @@ $cover = function ( $post, $demo, $size = 'agm-card' ) {
     <div class="ribbon" data-ribbon data-px="-.12"></div>
     <div class="in stack">
       <div class="stack" style="gap:12px" data-rv>
-        <h2>AgriS-thing</h2>
-        <p class="lede">Mỗi tháng, AgriS-thing lại có một khách mời đặc biệt cùng những câu chuyện về cuộc sống, môi trường làm việc tại AgriS và nhiều điều thú vị hơn thế… Ask me anything!</p>
+        <h2>Video nhà AgriS</h2>
+        <p class="lede">Cùng khám phá những thước phim đầy tự hào của nhà AgriS: từ ruộng mía, nhà máy đến những câu chuyện và con người làm nên hành trình kiến tạo giá trị.</p>
       </div>
       <?php
       $demo_pods = array(
