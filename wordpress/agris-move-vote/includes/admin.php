@@ -167,7 +167,7 @@ function amv_page_people() {
 	  <p>Đang có <strong><?php echo esc_html( number_format_i18n( $n ) ); ?></strong> nhân viên trong danh sách. Chỉ những người có trong danh sách mới đăng nhập bình chọn được.</p>
 	  <div class="card" style="max-width:760px">
 	    <h2>Tải lên từ Excel</h2>
-	    <p>File <strong>.xlsx</strong> hoặc <strong>.csv</strong>, dòng đầu là tiêu đề, gồm 4 cột: <strong>Họ và tên · MSNV · Số điện thoại · Đơn vị</strong>. Hệ thống tự nhận cột theo tiêu đề; nếu không có tiêu đề thì đọc theo đúng thứ tự trên.
+	    <p>File <strong>.xlsx</strong> hoặc <strong>.csv</strong>, dòng đầu là tiêu đề, gồm các cột: <strong>Họ và tên · MSNV · Số điện thoại · Đơn vị · Email</strong> (dùng để đăng nhập: họ tên + email; số điện thoại có thể bỏ trống). Hệ thống tự nhận cột theo tiêu đề; nếu không có tiêu đề thì đọc theo đúng thứ tự trên.
 	       <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=amv_sample' ), 'amv_sample' ) ); ?>">Tải file mẫu</a>.</p>
 	    <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
 	      <input type="hidden" name="action" value="amv_import">
@@ -187,9 +187,9 @@ function amv_page_people() {
 
 add_action( 'admin_post_amv_sample', function () {
 	amv_guard( 'amv_sample' );
-	amv_csv( 'mau-danh-sach-nhan-vien.csv', array( 'Họ và tên', 'MSNV', 'Số điện thoại', 'Đơn vị' ), array(
-		array( 'Nguyễn Văn An', 'AG00123', '0912345678', 'Phòng Nông vụ – AgriC' ),
-		array( 'Trần Thị Bình', 'AG00456', '0987654321', 'Nhà máy TTCA – ProC' ),
+	amv_csv( 'mau-danh-sach-nhan-vien.csv', array( 'Họ và tên', 'MSNV', 'Số điện thoại', 'Đơn vị', 'Email' ), array(
+		array( 'Nguyễn Văn An', 'AG00123', '0912345678', 'Phòng Nông vụ – AgriC', 'an.nguyenvan@agris.com.vn' ),
+		array( 'Trần Thị Bình', 'AG00456', '', 'Nhà máy TTCA – ProC', 'binh.tranthi@agris.com.vn' ),
 	) );
 } );
 
@@ -208,11 +208,12 @@ add_action( 'admin_post_amv_import', function () {
 	}
 
 	// column positions from the header row, if there is one
-	$map = array( 'name' => 0, 'msnv' => 1, 'phone' => 2, 'unit' => 3 );
+	$map = array( 'name' => 0, 'msnv' => 1, 'phone' => 2, 'unit' => 3, 'email' => 4 );
 	$head = array_map( 'amv_name_key', $rows[0] );
 	$has_head = false;
 	foreach ( $head as $i => $h ) {
-		if ( preg_match( '/\b(msnv|ma nv|ma so|ma nhan vien|employee id)\b/', $h ) ) { $map['msnv'] = $i; $has_head = true; }
+		if ( preg_match( '/(e ?mail|thu dien tu)/', $h ) ) { $map['email'] = $i; $has_head = true; }
+		elseif ( preg_match( '/\b(msnv|ma nv|ma so|ma nhan vien|employee id)\b/', $h ) ) { $map['msnv'] = $i; $has_head = true; }
 		elseif ( preg_match( '/(dien thoai|sdt|so dt|phone|mobile)/', $h ) ) { $map['phone'] = $i; $has_head = true; }
 		elseif ( preg_match( '/(don vi|phong|bo phan|unit|department)/', $h ) ) { $map['unit'] = $i; $has_head = true; }
 		elseif ( preg_match( '/(ho ten|ho va ten|\bten\b|name)/', $h ) ) { $map['name'] = $i; $has_head = true; }
@@ -232,12 +233,13 @@ add_action( 'admin_post_amv_import', function () {
 		$ms   = isset( $r[ $map['msnv'] ] ) ? amv_msnv_key( $r[ $map['msnv'] ] ) : '';
 		$ph   = isset( $r[ $map['phone'] ] ) ? amv_phone_hash( $r[ $map['phone'] ] ) : '';
 		$unit = isset( $r[ $map['unit'] ] ) ? trim( $r[ $map['unit'] ] ) : '';
-		if ( '' === $nm || '' === $ms || '' === $ph ) {
+		$em   = isset( $r[ $map['email'] ] ) ? amv_email_key( $r[ $map['email'] ] ) : '';
+		if ( '' === $nm || '' === $ms || ( '' === $ph && '' === $em ) ) {
 			$skipped++;
 			continue;
 		}
 		$seen[ $ms ] = true;
-		$data = array( 'name' => $nm, 'name_key' => amv_name_key( $nm ), 'phone_hash' => $ph, 'unit' => $unit );
+		$data = array( 'name' => $nm, 'name_key' => amv_name_key( $nm ), 'phone_hash' => $ph, 'email' => $em, 'unit' => $unit );
 		$id = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$t['people']} WHERE msnv = %s", $ms ) ); // phpcs:ignore
 		if ( $id ) {
 			$wpdb->update( $t['people'], $data, array( 'id' => (int) $id ) );
@@ -261,7 +263,7 @@ add_action( 'admin_post_amv_import', function () {
 		$msg .= sprintf( ' Đã xoá %d người không có trong file.', $removed );
 	}
 	if ( $skipped ) {
-		$msg .= sprintf( ' Bỏ qua %d dòng thiếu họ tên, MSNV hoặc số điện thoại.', $skipped );
+		$msg .= sprintf( ' Bỏ qua %d dòng thiếu họ tên, MSNV hoặc email.', $skipped );
 	}
 	amv_back( 'amv-people', $msg );
 } );

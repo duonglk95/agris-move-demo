@@ -2,7 +2,8 @@
 /**
  * Front-end endpoints (admin-ajax.php). Every action works without a WordPress account.
  *  amv_find   – name suggestions while typing
- *  amv_login  – check name + MSNV + phone, start a session
+ *  amv_hint   – masked email hint once a full name matches the list
+ *  amv_login  – check name + work email, start a session
  *  amv_logout – end the session
  *  amv_me     – who is signed in, what they have loved, current counts
  *  amv_vote   – love / take back a love for one MOVER
@@ -38,6 +39,12 @@ amv_ajax( 'amv_find', function () {
 	wp_send_json_success( amv_find_names( $q ) );
 } );
 
+amv_ajax( 'amv_hint', function () {
+	amv_check_nonce();
+	$q = isset( $_GET['name'] ) ? sanitize_text_field( wp_unslash( $_GET['name'] ) ) : '';
+	wp_send_json_success( amv_email_hints( $q ) );
+} );
+
 amv_ajax( 'amv_login', function () {
 	amv_check_nonce();
 	$ip_key = 'amv_fail_' . md5( amv_client_ip() );
@@ -46,15 +53,14 @@ amv_ajax( 'amv_login', function () {
 		wp_send_json_error( array( 'message' => 'Bạn đã nhập sai nhiều lần. Hãy thử lại sau 15 phút.' ), 429 );
 	}
 	$name  = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
-	$msnv  = isset( $_POST['msnv'] ) ? sanitize_text_field( wp_unslash( $_POST['msnv'] ) ) : '';
-	$phone = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
-	if ( '' === $name || '' === $msnv || '' === $phone ) {
-		wp_send_json_error( array( 'message' => 'Hãy nhập đủ họ tên, MSNV và số điện thoại.' ), 400 );
+	$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	if ( '' === $name || '' === $email ) {
+		wp_send_json_error( array( 'message' => 'Hãy nhập đủ họ tên và email công ty.' ), 400 );
 	}
-	$person = amv_check_identity( $name, $msnv, $phone );
+	$person = amv_check_email( $name, $email );
 	if ( ! $person ) {
 		set_transient( $ip_key, $fails + 1, 15 * MINUTE_IN_SECONDS );
-		wp_send_json_error( array( 'message' => 'Thông tin chưa khớp với danh sách nhân viên. Hãy kiểm tra lại họ tên, MSNV và số điện thoại.' ), 401 );
+		wp_send_json_error( array( 'message' => 'Họ tên và email chưa khớp với danh sách nhân viên. Bạn kiểm tra lại nhé.' ), 401 );
 	}
 	delete_transient( $ip_key );
 	amv_set_session( (int) $person->id );

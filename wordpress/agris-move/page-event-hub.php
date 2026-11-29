@@ -47,7 +47,7 @@ while ( have_posts() ) : the_post();
   </section>
   <?php endif; ?>
 
-  <?php if ( agm_show( 'wall' ) ) : ?><div class="divider-img mill" aria-hidden="true"><img src="<?php echo esc_url( agm_img( 'divider-mill.webp' ) ); ?>" alt="" loading="lazy"></div><?php endif; ?>
+  <?php if ( agm_show( 'wall' ) ) : ?><div class="seam" data-next="#f3faf5" data-h="72" data-tones="#d3eadb,#ffffffc0"></div><?php endif; ?>
   <section class="band hub-sec alt" id="buu-thiep">
     <div class="in">
       <div class="hub-head center"><img class="abi-side r" src="<?php echo esc_url( agm_img( 'abi-postcard.webp' ) ); ?>" alt="" aria-hidden="true"><h2 class="gt">Thư tay tiếp sức</h2><p>Chọn một khoảnh khắc đẹp của đội mình, viết lời chúc và tải bưu thiếp về gửi đồng đội.</p></div>
@@ -57,7 +57,8 @@ while ( have_posts() ) : the_post();
 
 
   <?php if ( isset( $kids['page-contest.php'] ) ) : $ct = $kids['page-contest.php']; ?>
-  <section class="band hub-sec alt" id="khoanh-khac">
+  <div class="seam" data-next="#e8f4ec" data-h="84" data-tones="#d3eadb,#ffffffc0"></div>
+  <section class="band hub-sec alt" id="khoanh-khac" style="background:#e8f4ec">
     <div class="in">
       <?php
       $pics = array();
@@ -79,7 +80,6 @@ while ( have_posts() ) : the_post();
   </section>
   <?php endif; ?>
 
-  <div class="divider-img campus" aria-hidden="true"><img src="<?php echo esc_url( agm_img( 'divider-campus.webp' ) ); ?>" alt="" loading="lazy"></div>
 
   <?php if ( agm_show( 'wall' ) ) : ?>
   <dialog class="cf-dlg" id="tkDlg" aria-labelledby="tkT">

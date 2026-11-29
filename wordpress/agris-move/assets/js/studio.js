@@ -145,7 +145,18 @@
       c.fillStyle = "#0b6b3a"; c.font = `800 27px ${FONT}`; { const t = (S.tags || "").replace(/\s*#Khoanhkhacdoiminh/i, ""); if (c.measureText(t).width <= w) c.fillText(t, x, H - 66); else { const p = t.split(" "), h = Math.ceil(p.length / 2); c.fillText(p.slice(0, h).join(" "), x, H - 90); c.fillText(p.slice(h).join(" "), x, H - 54); } }
     };
     if (document.fonts) Promise.all(['600 40px "Dancing Script"'].map(f => document.fonts.load(f, 'Đội ơi ạ'))).then(() => draw()).catch(() => {});
-    const pick = async () => { const r = pcForm.querySelector("[name=photo]:checked"); credit = r ? r.dataset.credit : ""; photo = r ? await loadImg(r.value).catch(() => null) : null; pox = poy = 0; pz = 1; if (zr) zr.value = 1; draw(); };
+    const dlg = document.getElementById("pcDlg"), cur = pcForm.querySelector("[data-pc-cur]");
+    const showCur = (src, label) => { if (!cur) return; cur.hidden = !src; if (src) { cur.querySelector("img").src = src; cur.querySelector("span").textContent = label; } const ob = pcForm.querySelector("[data-pc-open]"); if (ob) ob.textContent = src ? "Đổi ảnh khác" : "Chọn ảnh thiệp"; };
+    const use = async (img, cr, src, label) => { photo = img; credit = cr; pox = poy = 0; pz = 1; if (zr) zr.value = 1; showCur(img ? src : "", label); if (dlg && dlg.open) dlg.close(); draw(); };
+    const pick = async () => { const r = document.querySelector("#pcDlg [name=photo]:checked"); if (!r) return draw(); const f = document.querySelector("#pcDlg [name=pcfile]"); if (f) f.value = ""; await use(await loadImg(r.value).catch(() => null), r.dataset.credit || "", r.nextElementSibling ? r.nextElementSibling.src : r.value, r.dataset.credit ? r.dataset.credit.split(" · ")[0] : "Ảnh có sẵn"); };
+    const pickFile = async e => { const f = e.target.files[0]; if (!f) return; document.querySelectorAll("#pcDlg [name=photo]").forEach(r => (r.checked = false)); const img = await fileImg(f).catch(() => null); await use(img, "", img ? URL.createObjectURL(f) : "", "Ảnh của bạn"); };
+    if (dlg) {
+      pcForm.querySelector("[data-pc-open]").addEventListener("click", () => dlg.showModal());
+      dlg.querySelector("[data-pc-close]").addEventListener("click", () => dlg.close());
+      dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+      dlg.querySelector("[name=pcfile]").addEventListener("change", pickFile);
+      dlg.addEventListener("change", e => { if (e.target.name === "photo") pick(); });
+    }
     // pan / zoom the photo inside the polaroid
     const PW = 824, PH = 864;
     const zr = pcForm.querySelector("[name=pzoom]");
@@ -157,7 +168,7 @@
     cv.addEventListener("pointermove", e => { if (!drag) return; const k = cv.width / cv.getBoundingClientRect().width; pox = drag[2] + (e.clientX - drag[0]) * k; poy = drag[3] + (e.clientY - drag[1]) * k; draw(); });
     const end = () => { if (!drag) return; drag = null; const o = clampOff(); pox = o.x; poy = o.y; cv.classList.remove("dragging"); };
     cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
-    pcForm.addEventListener("input", e => (e.target.name === "photo" ? pick() : draw()));
+    pcForm.addEventListener("input", e => (e.target.name === "photo" ? pick() : e.target.name === "pcfile" ? 0 : draw()));
     document.addEventListener("agm-logo", draw);
     const cnt = pcForm.querySelector("[data-count]"); if (cnt) pcForm.elements.wish.addEventListener("input", e => (cnt.textContent = e.target.value.length + "/220"));
     document.getElementById("pcDown").addEventListener("click", () => download(cv, "thu-tay-tiep-suc.jpg"));

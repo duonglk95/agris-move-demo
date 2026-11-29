@@ -42,10 +42,10 @@ add_action( 'wp_ajax_agm_apply', 'agm_apply_submit' ); add_action( 'wp_ajax_nopr
 function agm_apply_submit() {
 	check_ajax_referer( 'agm_apply', 'nonce' );
 	if ( ! agm_apply_open() ) { wp_send_json_error( array( 'message' => 'Chưa đến thời gian nhận hồ sơ.' ), 400 ); }
-	if ( ! function_exists( 'amv_check_identity' ) ) { wp_send_json_error( array( 'message' => 'Chưa bật plugin danh sách nhân viên.' ), 500 ); }
+	if ( ! function_exists( 'amv_check_email' ) ) { wp_send_json_error( array( 'message' => 'Chưa bật plugin danh sách nhân viên.' ), 500 ); }
 	$g = function ( $k, $area = false ) { $v = wp_unslash( $_POST[ $k ] ?? '' ); return $area ? sanitize_textarea_field( $v ) : sanitize_text_field( $v ); };
-	$row = agm_identity( $g( 'name' ), $g( 'msnv' ), $g( 'phone' ) );
-	if ( ! $row ) { wp_send_json_error( array( 'message' => 'Họ tên, MSNV hoặc số điện thoại chưa khớp với danh sách HR. Bạn kiểm tra lại nhé.', 'field' => 'msnv' ), 403 ); }
+	$row = agm_identity( $g( 'name' ), sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ) );
+	if ( ! $row ) { wp_send_json_error( array( 'message' => 'Họ tên và email chưa khớp với danh sách nhân viên. Bạn kiểm tra lại nhé.', 'field' => 'email' ), 403 ); }
 	if ( $old = agm_hs_find( $row->msnv ) ) {
 		wp_send_json_error( array( 'message' => 'Bạn đã nộp hồ sơ ' . agm_hs_code( $old->ID ) . '. Mỗi người một hồ sơ; cần sửa, bạn bấm Liên hệ chương trình ở cuối trang.' ), 409 );
 	}

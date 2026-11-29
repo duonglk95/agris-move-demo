@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'AMV_VER', '1.0.' . filemtime( __DIR__ . '/assets/vote.css' ) );
+define( 'AMV_DB', '2' ); // bump when the tables change (2: email column)
 define( 'AMV_FILE', __FILE__ );
 define( 'AMV_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AMV_URL', plugin_dir_url( __FILE__ ) );
@@ -28,4 +29,4 @@ if ( is_admin() ) {
 }
 
 register_activation_hook( __FILE__, 'amv_install' );
-add_action( 'plugins_loaded', 'amv_maybe_upgrade' );
+add_action( 'init', 'amv_maybe_upgrade', 20 ); // on init: register_post_type + flush_rewrite_rules need $wp_rewrite

@@ -30,5 +30,5 @@ $is_hub = $hub === get_the_ID();
     <small>Đóng đăng ký lúc 23:59 ngày <?php echo esc_html( wp_date( 'd/m/Y', strtotime( agm_pit_deadline() ) ) ); ?></small>
   </div>
   <?php endif; ?>
-  <?php if ( 'page-pitcrew.php' !== get_page_template_slug() ) : ?><div class="cane-edge" aria-hidden="true"><img src="<?php echo esc_url( agm_img( 'divider-harvest.webp' ) ); ?>" alt=""></div><?php endif; ?>
 </section>
+<?php if ( 'page-pitcrew.php' !== get_page_template_slug() ) : ?><div class="seam" data-next="#f3faf5" data-h="96" data-tones="#bfe6ccd0,#2faa5ab0" data-line="lime"></div><?php endif; ?>

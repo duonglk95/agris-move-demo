@@ -2,8 +2,8 @@
 /**
  * Employees, sign-in session and votes.
  *
- * Sign-in: the person types their name, MSNV and phone; all three must match one row of the list
- * uploaded from Excel. Phone numbers are never stored in clear: only a keyed hash of the last 9 digits.
+ * Sign-in: the person types their name and work email; both must match one row of the list uploaded
+ * from Excel. After a name that exists is typed, a masked hint of the email is shown (never the full address).
  * The session is a signed cookie (no WordPress account needed).
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -43,6 +43,47 @@ function amv_people_count() {
 	global $wpdb;
 	$t = amv_tables();
 	return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$t['people']}" ); // phpcs:ignore
+}
+
+/** Lower-case, trimmed email, or '' if it is not an email. */
+function amv_email_key( $email ) {
+	$e = strtolower( trim( (string) $email ) );
+	return is_email( $e ) ? $e : '';
+}
+
+/** Name + email must match the same row. Returns the person or null. */
+function amv_check_email( $name, $email ) {
+	global $wpdb;
+	$t  = amv_tables();
+	$em = amv_email_key( $email );
+	if ( '' === $em ) {
+		return null;
+	}
+	$row = $wpdb->get_row( $wpdb->prepare( "SELECT id, msnv, name, name_key, unit, email FROM {$t['people']} WHERE email = %s LIMIT 1", $em ) ); // phpcs:ignore
+	return ( $row && $row->name_key === amv_name_key( $name ) ) ? $row : null;
+}
+
+/** du••••@agris.com.vn – first 2 letters of the mailbox, then dots, then the domain. */
+function amv_mask_email( $email ) {
+	$p = explode( '@', (string) $email, 2 );
+	if ( 2 !== count( $p ) ) {
+		return '';
+	}
+	return substr( $p[0], 0, 2 ) . str_repeat( '•', max( 3, min( 8, strlen( $p[0] ) - 2 ) ) ) . '@' . $p[1];
+}
+
+/** Masked email hints for a name typed in full (exact match only), with unit to tell namesakes apart. */
+function amv_email_hints( $name ) {
+	global $wpdb;
+	$t   = amv_tables();
+	$key = amv_name_key( $name );
+	if ( strlen( $key ) < 4 ) {
+		return array();
+	}
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT email, unit FROM {$t['people']} WHERE name_key = %s AND email <> '' LIMIT 5", $key ) ); // phpcs:ignore
+	return array_map( function ( $r ) {
+		return array( 'hint' => amv_mask_email( $r->email ), 'domain' => substr( strrchr( $r->email, '@' ), 1 ), 'unit' => $r->unit );
+	}, $rows );
 }
 
 /** Returns the person or null. */

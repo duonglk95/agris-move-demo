@@ -145,7 +145,7 @@ function agm_event_groups() {
 			'place' => get_post_meta( $p->ID, '_agm_place', true ),
 			'url'   => $page ? get_permalink( $page ) : '',
 			'img'   => get_the_post_thumbnail_url( $p, 'large' ),
-			'count' => $page ? agm_thanks_count( $page ) : 0,
+			'count' => ( $page && agm_show( 'wall' ) ) ? agm_thanks_count( $page ) : 0,
 			'key'   => (bool) get_post_meta( $p->ID, '_agm_key', true ),
 		);
 		$out[ $start <= $now ? 'live' : 'soon' ][] = $ev;
@@ -235,19 +235,19 @@ function agm_footer_sitemap() {
 
 /**
  * Public-form guards. agm_identity(): HR check with a cap of 10 wrong tries per IP per 15 minutes,
- * shared by Pit Crew and the candidacy form. agm_throttle(): one submission per IP per $sec seconds.
+ * shared by Trạm sạc and the candidacy form. agm_throttle(): one submission per IP per $sec seconds.
  */
 function agm_client_ip() {
 	return function_exists( 'amv_client_ip' ) ? amv_client_ip() : sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) );
 }
-function agm_identity( $name, $msnv, $phone ) {
-	if ( ! function_exists( 'amv_check_identity' ) ) { return null; }
+function agm_identity( $name, $email ) {
+	if ( ! function_exists( 'amv_check_email' ) ) { return null; }
 	$key   = 'agm_idf_' . md5( agm_client_ip() );
 	$fails = (int) get_transient( $key );
 	if ( $fails >= 10 ) {
 		wp_send_json_error( array( 'message' => 'Bạn đã nhập sai nhiều lần. Hãy thử lại sau 15 phút.' ), 429 );
 	}
-	$row = amv_check_identity( $name, $msnv, $phone );
+	$row = amv_check_email( $name, $email );
 	if ( $row ) { delete_transient( $key ); } else { set_transient( $key, $fails + 1, 15 * MINUTE_IN_SECONDS ); }
 	return $row;
 }

@@ -91,13 +91,22 @@
         rows.forEach(r => { const o = document.createElement("option"); o.value = r.name; if (r.unit) o.label = r.unit; list.appendChild(o); });
       }).catch(() => {}), 220);
     });
+    // once the full name matches the list, show a masked email hint and complete the domain
+    const hintEl = $("[data-email-hint]", dlg), em = form.email; let ht = 0, dom = "";
+    const hint = () => { clearTimeout(ht); ht = setTimeout(() => call("amv_hint", { name: form.name.value.trim() }, "GET").then(rows => {
+      dom = rows.length === 1 ? rows[0].domain : "";
+      hintEl.hidden = !rows.length;
+      hintEl.textContent = rows.length ? "Gợi ý: " + rows.map(r => r.hint + (rows.length > 1 && r.unit ? " (" + r.unit + ")" : "")).join(" · ") : "";
+    }).catch(() => {}), 300); };
+    form.name.addEventListener("input", hint); form.name.addEventListener("change", hint);
+    em.addEventListener("input", () => { const v = em.value; if (dom && v.endsWith("@") && v.indexOf("@") === v.length - 1) { em.value = v + dom; } });
     form.addEventListener("submit", async e => {
       if (e.submitter && e.submitter.value === "cancel") return;
       e.preventDefault();
       const go = $(".amv-go", form);
       err.hidden = true; go.disabled = true; go.textContent = "Đang kiểm tra…";
       try {
-        const d = await call("amv_login", { name: form.name.value, msnv: form.msnv.value, phone: form.phone.value });
+        const d = await call("amv_login", { name: form.name.value, email: form.email.value });
         me = { ...me, ...d };
         dlg.close ? dlg.close() : dlg.removeAttribute("open");
         form.reset(); paint();

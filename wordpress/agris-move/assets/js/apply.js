@@ -23,7 +23,7 @@
   };
   const summary = () => {
     const v = n => (form.elements[n] && form.elements[n].value || "").trim();
-    const rows = [["Ứng viên", v("name") + " · " + v("msnv")], ["Đơn vị", v("dept") + " · " + v("center")], ["Email", v("email")], ["Hình thức", (form.querySelector("[name=via]:checked") || {}).value || ""],
+    const rows = [["Ứng viên", v("name")], ["Đơn vị", v("dept") + " · " + v("center")], ["Email", v("email")], ["Hình thức", (form.querySelector("[name=via]:checked") || {}).value || ""],
       ["Câu chuyện", v("title")], ["Tinh thần", [...form.querySelectorAll("[name='spirits[]']:checked")].map(x => x.value).join(", ")],
       ["Video", v("video") || (form.elements.video_file.files[0] || {}).name || ""], ["Ảnh", (form.elements.photo.files[0] || {}).name || "Không có"]];
     const dl = form.querySelector(".ap-sum"); dl.innerHTML = "";
@@ -59,7 +59,7 @@
         done.scrollIntoView({ behavior: "smooth", block: "center" });
       } else {
         const f = r.data && r.data.field;
-        if (f === "msnv") show(0); else if (f === "video") show(2);
+        if (f === "email") show(0); else if (f === "video") show(2);
         fail(r.data && r.data.message || "Chưa gửi được, bạn thử lại nhé.", f ? form.elements[f] : null);
       }
     } catch { fail("Chưa gửi được, bạn kiểm tra mạng rồi thử lại nhé."); }

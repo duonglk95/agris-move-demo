@@ -136,14 +136,13 @@ function amv_dialog() {
 	  <form method="dialog" class="amv-form" novalidate>
 	    <button class="amv-x" value="cancel" aria-label="Đóng">×</button>
 	    <h2 id="amv-dt">Đăng nhập để bình chọn</h2>
-	    <p class="amv-help">Nhập đúng họ tên, mã số nhân viên và số điện thoại đã đăng ký với HR.</p>
+	    <p class="amv-help">Nhập họ tên và email công ty của bạn.</p>
 	    <label for="amv-name">Họ và tên</label>
 	    <input id="amv-name" name="name" autocomplete="off" list="amv-names" required>
 	    <datalist id="amv-names"></datalist>
-	    <label for="amv-msnv">Mã số nhân viên (MSNV)</label>
-	    <input id="amv-msnv" name="msnv" autocomplete="off" required>
-	    <label for="amv-phone">Số điện thoại</label>
-	    <input id="amv-phone" name="phone" type="tel" inputmode="tel" autocomplete="off" required>
+	    <label for="amv-email">Email công ty</label>
+	    <input id="amv-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+	    <p class="amv-hint" data-email-hint hidden></p>
 	    <p class="amv-err" role="alert" hidden></p>
 	    <button type="submit" class="amv-go" value="default">Đăng nhập</button>
 	    <p class="amv-fine">Chỉ dùng tài khoản của chính bạn. Mỗi lượt bình chọn được ghi lại kèm địa chỉ IP.</p>

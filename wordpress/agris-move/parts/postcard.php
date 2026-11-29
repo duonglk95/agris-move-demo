@@ -6,13 +6,10 @@ $photos = agm_postcard_photos();
 <form class="pc-studio" data-postcard>
   <div class="pc-step">
     <h3><span>1</span>Chọn một khoảnh khắc</h3>
-    <?php if ( $photos ) : ?>
-    <div class="pc-pick">
-      <?php foreach ( array_slice( $photos, 0, 36 ) as $i => $ph ) : ?>
-      <label class="pc-opt"><input type="radio" name="photo" value="<?php echo esc_url( $ph['raw'] ); ?>" data-credit="<?php echo esc_attr( implode( ' · ', array_filter( array( $ph['title'], $ph['author'], $ph['place'] ) ) ) ); ?>" <?php checked( 0, $i ); ?>><img src="<?php echo esc_url( $ph['raw'] ); ?>" alt="<?php echo esc_attr( $ph['title'] ); ?>" loading="lazy"><span><b><?php echo esc_html( $ph['title'] ); ?></b><?php echo esc_html( implode( ' · ', array_filter( array( $ph['author'], $ph['place'] ) ) ) ); ?></span></label>
-      <?php endforeach; ?>
+    <div class="pc-choose">
+      <div class="pc-cur" data-pc-cur hidden><img alt=""><span></span></div>
+      <button type="button" class="btn" data-pc-open>Chọn ảnh thiệp</button>
     </div>
-    <?php else : ?><p class="tk-empty">Ảnh từ cuộc thi sẽ xuất hiện ở đây.</p><?php endif; ?>
   </div>
   <div class="pc-grid">
     <div class="tk-form pc-fields">
@@ -29,3 +26,18 @@ $photos = agm_postcard_photos();
   </div>
   <div class="pc-dl"><h3><span>3</span>Tải thư về và gửi đồng đội</h3><button class="btn" type="button" id="pcDown">Tải thư tay</button></div>
 </form>
+<dialog class="cf-dlg pc-dlg" id="pcDlg" aria-labelledby="pcDlgT">
+  <div class="pc-dlg-in">
+    <div class="pc-dlg-head"><h3 id="pcDlgT">Chọn ảnh cho thư tay</h3><button type="button" class="cf-x" data-pc-close aria-label="Đóng">×</button></div>
+    <label class="pc-up"><input type="file" name="pcfile" accept="image/jpeg,image/png,image/webp"><span class="btn ghost">Tải ảnh của bạn lên</span><small>Ảnh chỉ dùng để tạo thư trên máy bạn, không gửi lên website.</small></label>
+    <?php if ( $photos ) : ?>
+    <p class="pc-dlg-sub">Hoặc chọn một khoảnh khắc có sẵn</p>
+    <div class="pc-pick">
+      <?php foreach ( array_slice( $photos, 0, 60 ) as $i => $ph ) : ?>
+      <label class="pc-opt"><input type="radio" name="photo" value="<?php echo esc_url( $ph['raw'] ); ?>" data-credit="<?php echo esc_attr( implode( ' · ', array_filter( array( $ph['title'], $ph['author'], $ph['place'] ) ) ) ); ?>"><img src="<?php echo esc_url( $ph['thumb'] ? $ph['thumb'] : $ph['raw'] ); ?>" alt="<?php echo esc_attr( $ph['title'] ); ?>" loading="lazy"></label>
+      <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+  </div>
+</dialog>
+

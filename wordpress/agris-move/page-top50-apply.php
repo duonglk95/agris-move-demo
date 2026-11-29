@@ -33,14 +33,10 @@ while ( have_posts() ) : the_post();
       <form class="ap-form" data-apply novalidate>
         <fieldset class="pc-step" <?php disabled( ! $open ); ?>>
           <h3><span>1</span>Thông tin của bạn</h3>
-          <p class="ap-hint">Nhập đúng thông tin đã đăng ký với HR để hệ thống xác nhận.</p>
+          <p class="ap-hint">Nhập họ tên và email công ty để hệ thống xác nhận.</p>
           <div class="ap-row">
             <label>Họ và tên<input name="name" required autocomplete="name"></label>
-            <label>MSNV<input name="msnv" required autocomplete="off"></label>
-          </div>
-          <div class="ap-row">
-            <label>Số điện thoại<input name="phone" required inputmode="tel" autocomplete="off"></label>
-            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+            <label>Email công ty<input name="email" type="email" required autocomplete="email"></label>
           </div>
           <div class="ap-row">
             <label>Phòng ban / bộ phận<input name="dept" required placeholder="Phòng Nông vụ"></label>

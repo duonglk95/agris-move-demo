@@ -26,11 +26,13 @@ function amv_install() {
   msnv varchar(32) NOT NULL,
   name varchar(191) NOT NULL,
   name_key varchar(191) NOT NULL,
-  phone_hash char(64) NOT NULL,
+  phone_hash char(64) NOT NULL DEFAULT '',
+  email varchar(191) NOT NULL DEFAULT '',
   unit varchar(191) NOT NULL DEFAULT '',
   PRIMARY KEY  (id),
   UNIQUE KEY msnv (msnv),
-  KEY name_key (name_key)
+  KEY name_key (name_key),
+  KEY email (email)
 ) $charset;" );
 
 	dbDelta( "CREATE TABLE {$t['votes']} (
@@ -49,14 +51,14 @@ function amv_install() {
 	add_option( 'amv_close', '2027-04-30 23:59' );
 	add_option( 'amv_force_open', '0' );
 	add_option( 'amv_show_counts', '1' );
-	update_option( 'amv_db_version', AMV_VER );
+	update_option( 'amv_db_version', AMV_DB );
 
 	amv_register_mover_type();
 	flush_rewrite_rules();
 }
 
 function amv_maybe_upgrade() {
-	if ( get_option( 'amv_db_version' ) !== AMV_VER ) {
+	if ( get_option( 'amv_db_version' ) !== AMV_DB ) {
 		amv_install();
 	}
 }

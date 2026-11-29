@@ -193,7 +193,7 @@ add_action( 'manage_anh_buu_thiep_posts_custom_column', function ( $col, $id ) {
 function agm_postcard_photos() {
 	$out = array();
 	foreach ( get_posts( array( 'post_type' => 'anh_buu_thiep', 'post_status' => 'publish', 'numberposts' => 60, 'orderby' => 'menu_order date', 'order' => 'ASC' ) ) as $p ) {
-		$out[] = array( 'title' => get_the_title( $p ), 'author' => get_post_meta( $p->ID, '_agm_author', true ), 'place' => get_post_meta( $p->ID, '_agm_place', true ), 'raw' => get_the_post_thumbnail_url( $p, 'large' ) );
+		$out[] = array( 'title' => get_the_title( $p ), 'author' => get_post_meta( $p->ID, '_agm_author', true ), 'place' => get_post_meta( $p->ID, '_agm_place', true ), 'raw' => get_the_post_thumbnail_url( $p, 'large' ), 'thumb' => get_the_post_thumbnail_url( $p, 'medium' ) );
 	}
 	$hub     = agm_hub_id();
 	$contest = $hub ? get_posts( array( 'post_type' => 'page', 'post_parent' => $hub, 'meta_key' => '_wp_page_template', 'meta_value' => 'page-contest.php', 'numberposts' => 1, 'fields' => 'ids' ) ) : array();

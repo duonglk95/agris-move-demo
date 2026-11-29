@@ -155,3 +155,17 @@ add_filter( 'the_content', function ( $content ) {
 add_action( 'pre_get_posts', function ( $q ) {
 	if ( ! is_admin() && $q->is_main_query() && $q->is_post_type_archive( 'podcast' ) ) { $q->set( 'posts_per_page', 12 ); }
 } );
+
+/* Podcast: if a video entry is saved without a title (or "auto"), take the title from YouTube. */
+function agm_yt_title( $url ) {
+	$o = function_exists( '_wp_oembed_get_object' ) ? _wp_oembed_get_object()->get_data( $url ) : false;
+	return ( $o && ! empty( $o->title ) ) ? sanitize_text_field( $o->title ) : '';
+}
+add_action( 'save_post_podcast', function ( $id, $post ) {
+	if ( wp_is_post_revision( $id ) || ( '' !== trim( $post->post_title ) && 'auto' !== strtolower( trim( $post->post_title ) ) ) ) { return; }
+	$t = agm_yt_title( get_post_meta( $id, '_agm_video', true ) );
+	if ( $t ) {
+		remove_action( 'save_post_podcast', __FUNCTION__ );
+		wp_update_post( array( 'ID' => $id, 'post_title' => $t ) );
+	}
+}, 30, 2 );
