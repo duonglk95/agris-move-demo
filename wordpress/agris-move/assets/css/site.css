@@ -932,3 +932,12 @@ a.ph-item:hover img { transform: scale(1.04); }
 .pc-actions .btn { flex: 1 1 180px; justify-content: center; }
 .pc-actions .pc-cur { display: none !important; }
 .pc-actions { width: 100%; flex-wrap: nowrap; } .pc-actions .btn { flex: 1 1 0; min-width: 0; margin: 0; }
+
+/* Header: Góp ý (Townhall) next to search */
+.hd-fb { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; padding: 8px 16px; border: 1.5px solid #9bd8b1; border-radius: 999px; color: var(--green); font: 700 14px/1 var(--body); text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+.hd-fb svg { width: 18px; height: 18px; }
+.hd-fb:hover, .hd-fb[aria-current] { background: var(--green); border-color: var(--green); color: #fff; }
+.hd-fb:focus-visible { outline: 3px solid #8ccf3f; outline-offset: 2px; }
+.hd-fb + .search { margin-left: 6px; }
+@media (max-width: 760px) { .hd-fb { padding: 8px; } .hd-fb span { display: none; } }
+@media (max-width: 760px) { .top .brand { order: 0; } .hd-fb { order: 1; margin-left: auto; } .top .search { order: 2; } .top .nav { order: 3; } }
