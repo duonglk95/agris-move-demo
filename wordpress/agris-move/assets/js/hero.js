@@ -379,13 +379,12 @@
     ctx.save();
     ctx.font = TFONT(); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     const w = ctx.measureText(text).width, x0 = cx - w / 2;
-    // exit: the line flies straight ahead and blurs away
-    const go = out * out, dx = 260 * go, fade = 1 - ss(out);
+    // exit: the line drifts a little ahead and fades out (one copy only: ghost trails and canvas blur
+    // looked like garbled overlapping text, and Safari has no ctx.filter)
+    const go = ss(out), dx = 48 * go, fade = 1 - go;
     ctx.fillStyle = "#ffffff"; ctx.shadowColor = `rgba(${glow},.55)`; ctx.shadowBlur = 14;   // a light glow, no dark backing
-    if (out > 0) for (let g = 3; g >= 1; g--) { ctx.globalAlpha = 0.18 * fade * Math.min(1, out * 4) / g; ctx.fillText(text, x0 + dx - g * 34 * out, yb); }
-    if (out > 0) ctx.filter = `blur(${(7 * go).toFixed(2)}px)`;
     ctx.globalAlpha = Math.min(1, r * 1.6) * fade;
-    ctx.fillText(text, x0 + dx, yb);
+    ctx.fillText(text, x0 + dx + (1 - r) * -24, yb);
     ctx.restore();
   }
   function skyText(tt) {
