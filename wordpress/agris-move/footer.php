@@ -8,6 +8,13 @@
       <p>Website văn hoá nội bộ của AgriS-ers.</p>
     </div>
     <?php agm_footer_sitemap(); ?>
+    <?php $agm_th = agm_page_by_template( 'page-townhall.php' ); if ( $agm_th ) : ?>
+    <div class="foot-fb">
+      <h4>Góp ý</h4>
+      <p>Câu hỏi, ý kiến hay đề xuất của bạn, gửi ở đây nhé.</p>
+      <a class="btn" href="<?php echo esc_url( $agm_th ); ?>">Gửi góp ý <?php echo agm_arrow( 'chev' ); // phpcs:ignore ?></a>
+    </div>
+    <?php endif; ?>
     <small>© <?php echo esc_html( wp_date( 'Y' ) ); ?> AgriS</small>
   </div>
 </footer>

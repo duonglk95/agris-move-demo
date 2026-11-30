@@ -990,3 +990,10 @@ a.evx-row:hover .evx-t { color: var(--green); }
 .evx-bg { flex: none; }
 .evx.no-key .evx-side { position: static; min-height: 0; } .evx.no-key .evx-sidein { position: static; }
 @media (max-width: 960px) { .evx-side { position: static; min-height: 0; } .evx-sidein { position: static; } .evx-up .evx-list { max-height: 320px; } }
+/* footer: Góp ý button column on the right */
+.foot .foot-in { grid-template-columns: minmax(200px, 1fr) minmax(0, 2.6fr) minmax(200px, .9fr); }
+.foot-fb { display: grid; gap: 12px; justify-items: start; }
+.foot-fb h4 { margin: 0; font: 800 14px/1.2 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--deep); }
+.foot-fb p { margin: 0; color: #3d5a4a; font-size: 14px; line-height: 1.5; }
+@media (max-width: 960px) { .foot .foot-in { grid-template-columns: 1fr 2fr; } .foot-fb { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .foot .foot-in { grid-template-columns: 1fr; } }
