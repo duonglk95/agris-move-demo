@@ -1019,3 +1019,7 @@ a.evx-row:hover .evx-t { color: var(--green); }
 .st-abi { position: absolute; right: -210px; top: -56px; width: 160px; pointer-events: none; }
 @media (max-width: 1180px) { .st-abi { position: static; width: 120px; order: -1; } }
 .ct:has(.st-title h1) .ct-gal { padding-top: clamp(36px, 5vw, 64px); }
+.st-title { padding-bottom: 6px; }
+.st-title h1.gt { line-height: 1.12; padding-bottom: .08em; }
+.ct:has(.st-title h1) .st-head { align-items: flex-end; margin-bottom: clamp(28px, 3vw, 40px); }
+.st-abi { right: -250px; top: -64px; width: 150px; }
