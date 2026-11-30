@@ -33,14 +33,11 @@ if ( ! $keys && ! $list ) : ?><p class="ev-empty" data-rv>Sự kiện mới sẽ
           <?php endforeach; ?>
         </div>
         <?php endif; ?>
-        <aside class="evx-side">
+        <aside class="evx-side"><div class="evx-sidein">
           <?php if ( $list ) : ?>
-          <div class="evx-box">
+          <div class="evx-box evx-up">
             <h3 class="evx-h">Sắp diễn ra</h3>
-            <ul class="evx-list"><?php foreach ( array_slice( $list, 0, 4 ) as $e ) { $row( $e ); } ?></ul>
-            <?php if ( count( $list ) > 4 ) : ?>
-            <details class="evx-more"><summary>Xem thêm <?php echo esc_html( count( $list ) - 4 ); ?> sự kiện</summary><ul class="evx-list"><?php foreach ( array_slice( $list, 4 ) as $e ) { $row( $e ); } ?></ul></details>
-            <?php endif; ?>
+            <ul class="evx-list" tabindex="0" aria-label="Danh sách sự kiện sắp diễn ra"><?php foreach ( $list as $e ) { $row( $e ); } ?></ul>
           </div>
           <?php endif; ?>
           <?php if ( $bgs ) : ?>
@@ -53,5 +50,5 @@ if ( ! $keys && ! $list ) : ?><p class="ev-empty" data-rv>Sự kiện mới sẽ
             </div>
           </div>
           <?php endif; ?>
-        </aside>
+        </div></aside>
       </div>
