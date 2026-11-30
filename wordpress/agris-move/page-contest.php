@@ -13,19 +13,12 @@ while ( have_posts() ) : the_post();
 	?>
 <main id="top" class="tk ct">
   <?php $agm_up = agm_show( 'contest_upload' ); /* off: library mode – posting & contest run on Viva Engage */ ?>
+  <?php if ( $agm_up ) : ?>
   <section class="band ct-top<?php echo $agm_up ? '' : ' ct-lib'; ?>">
     <div class="in ct-hero">
       <div class="ct-intro">
         <p class="eyebrow-c"><?php echo $agm_up ? 'Cuộc thi ảnh' : 'Thư viện ảnh'; ?> · Vào vụ 2026–2027</p>
         <h1 class="gt"><?php the_title(); ?></h1>
-        <?php if ( ! $agm_up ) : ?>
-        <p class="ct-lede">Những khoảnh khắc đẹp của đội mình trong mùa Vào vụ. Thả love cho bức ảnh bạn thích, không cần đăng nhập!</p>
-        <a class="btn" href="#thu-vien">Xem thư viện ảnh</a>
-      </div>
-      <img class="ct-abi" src="<?php echo esc_url( agm_img( 'abi-camera-1.webp' ) ); ?>" alt="" aria-hidden="true">
-    </div>
-  </section>
-        <?php else : ?>
         <p class="ct-lede">Bắt lại khoảnh khắc đội mình cùng nhau làm nên mùa vụ, gửi ảnh dự thi và rủ đồng đội vote nhé!</p>
         <ol class="ct-pills"><li><span>1</span>Tải ảnh lên</li><li><span>2</span>Điền thông tin</li><li><span>3</span>Gửi &amp; rủ vote</li></ol>
         <form class="ct-fields" id="ctForm" data-contest data-page="<?php echo esc_attr( $pid ); ?>">
@@ -46,11 +39,11 @@ while ( have_posts() ) : the_post();
       <img class="ct-abi" src="<?php echo esc_url( agm_img( 'abi-camera-1.webp' ) ); ?>" alt="" aria-hidden="true">
     </div>
   </section>
-  <?php endif; ?>
   <div class="seam" data-next="#f3faf5" data-h="90" data-tones="#bfe6ccd0,#2faa5ab0" data-line="lime"></div>
+  <?php endif; ?>
   <section class="band ct-gal" id="thu-vien">
     <div class="in">
-      <div class="st-head"><div><h2 class="gt"><?php echo $agm_up ? 'Bình chọn ảnh' : 'Thư viện ảnh'; ?></h2></div>
+      <div class="st-head"><div class="st-title"><?php if ( $agm_up ) : ?><h2 class="gt">Bình chọn ảnh</h2><?php else : ?><h1 class="gt"><?php the_title(); ?></h1><p class="ct-lede">Những khoảnh khắc đẹp của đội mình trong mùa Vào vụ. Thả love cho bức ảnh bạn thích, không cần đăng nhập!</p><img class="st-abi" src="<?php echo esc_url( agm_img( 'abi-camera-1.webp' ) ); ?>" alt="" aria-hidden="true"><?php endif; ?></div>
         <nav class="st-sort"><a href="?xep=new#thu-vien"<?php echo 'new' === $order ? ' aria-current="true"' : ''; ?>>Mới nhất</a><a href="?xep=love#thu-vien"<?php echo 'love' === $order ? ' aria-current="true"' : ''; ?>>Được yêu thích nhất</a></nav></div>
       <?php if ( function_exists( 'amv_bar' ) ) { echo amv_bar(); } // phpcs:ignore ?>
       <?php if ( $items ) : ?>
