@@ -13,6 +13,7 @@ while ( have_posts() ) : the_post();
       <div class="th-intro stack" style="gap:14px">
         <h1 class="page-title"><?php the_title(); ?></h1>
         <div class="lede"><?php the_content(); ?></div>
+        <img class="th-abi" src="<?php echo esc_url( agm_img( 'abi-clipboard.webp' ) ); ?>" alt="" aria-hidden="true" width="520" height="600">
       </div>
       <form class="tk-form st-form th-form" data-th novalidate>
         <fieldset><legend>Bạn muốn gửi</legend><div class="chips"><?php foreach ( AGM_TH_KIND as $i => $k ) { printf( '<label><input type="radio" name="kind" value="%1$s"%2$s><span>%1$s</span></label>', esc_html( $k ), 0 === $i ? ' checked' : '' ); } ?></div></fieldset>
