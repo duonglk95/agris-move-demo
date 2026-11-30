@@ -1010,3 +1010,4 @@ a.evx-row:hover .evx-t { color: var(--green); }
 .rel-band { background: linear-gradient(180deg, transparent, #eaf5ee); padding-top: 24px; }
 .rel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .rel-head h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); }
+.tk-hero:has(.tk-split) { padding-bottom: clamp(96px, 9vw, 140px) !important; }
