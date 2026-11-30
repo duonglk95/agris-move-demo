@@ -1024,3 +1024,4 @@ a.evx-row:hover .evx-t { color: var(--green); }
 .ct:has(.st-title h1) .st-head { align-items: flex-end; margin-bottom: clamp(28px, 3vw, 40px); }
 .st-abi { right: -250px; top: -64px; width: 150px; }
 .th-abi { width: clamp(160px, 18vw, 240px); height: auto; margin-top: 12px; } @media (max-width: 860px) { .th-abi { width: 130px; margin: 0 auto; } }
+.th-abi { width: clamp(220px, 26vw, 340px); margin-top: 24px; } @media (max-width: 860px) { .th-abi { width: 160px; } }
