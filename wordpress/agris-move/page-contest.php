@@ -67,7 +67,6 @@ while ( have_posts() ) : the_post();
     </div>
   </section>
   <div class="seam" data-next="#e9f6fb" data-h="90" data-tones="#d3eadb,#9bd8b1d0" data-line="lime"></div>
-  <?php if ( $agm_up ) : ?>
   <section class="band ct-rules" id="the-le">
     <div class="in ct-faq">
       <div><h2 class="gt">Thể lệ<br>cuộc thi</h2><img src="<?php echo esc_url( agm_img( 'abi-camera-2.webp' ) ); ?>" alt="" aria-hidden="true"></div>
@@ -84,7 +83,6 @@ while ( have_posts() ) : the_post();
       </div>
     </div>
   </section>
-  <?php endif; ?>
   <dialog class="cf-dlg st-share" id="stShare"><form method="dialog">
     <h2>Đã gửi ảnh dự thi!</h2>
     <p>Sao chép đoạn dưới và đăng lên Viva Engage để rủ mọi người thả love cho bạn.</p>
