@@ -100,7 +100,7 @@ function agm_default_menu() {
 	$hub = get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'numberposts' => 1, 'meta_key' => '_wp_page_template', 'meta_value' => 'page-event-hub.php', 'fields' => 'ids' ) );
 	$items = array(
 		array( 'Vào vụ', $hub ? get_permalink( $hub[0] ) : agm_anchor( 'su-kien' ) ),
-		array( 'Podcast', agm_podcast_url() ),
+		array( 'AgriS-thing', agm_podcast_url() ),
 		array( 'Bản tin', agm_anchor( 'ban-tin' ) ),
 	);
 	if ( agm_show( 'top50' ) ) { array_splice( $items, 1, 0, array( array( 'TOP 50 MOVERS', agm_top50_url() ) ) ); }
@@ -167,7 +167,7 @@ function agm_sub_menu() {
 	$items = array( array( 'Trang chủ', home_url( '/' ), false ) );
 	if ( $hub ) { $items[] = array( 'Vào vụ', get_permalink( $hub[0] ), false ); }
 	if ( agm_show( 'top50' ) ) { $items[] = array( 'TOP 50 MOVERS', agm_top50_url(), is_page_template( 'page-top50.php' ) || is_singular( 'mover' ) ); }
-	$items[] = array( 'Podcast', agm_podcast_url(), is_post_type_archive( 'podcast' ) || is_singular( 'podcast' ) );
+	$items[] = array( 'AgriS-thing', agm_podcast_url(), is_post_type_archive( 'podcast' ) || is_singular( 'podcast' ) );
 	$items[] = array( 'Bản tin', home_url( '/#ban-tin' ), false );
 	foreach ( $items as $i ) {
 		printf( '<a href="%s"%s>%s</a>', esc_url( $i[1] ), $i[2] ? ' aria-current="page"' : '', esc_html( $i[0] ) );
@@ -221,7 +221,7 @@ function agm_footer_sitemap() {
 	}
 	$more = array( array( 'Trang chủ', home_url( '/' ) ) );
 	if ( $ev = agm_page_by_template( 'page-events.php' ) ) { $more[] = array( 'Sự kiện', $ev ); }
-	$more[] = array( 'Podcast', agm_podcast_url() );
+	$more[] = array( 'AgriS-thing', agm_podcast_url() );
 	$th = agm_page_by_template( 'page-townhall.php' );
 	if ( $th ) { $more[] = array( 'Townhall – Câu hỏi & góp ý', $th ); }
 	$more[] = array( 'Bản tin', home_url( '/#ban-tin' ) );

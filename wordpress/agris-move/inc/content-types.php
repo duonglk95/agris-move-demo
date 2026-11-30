@@ -153,7 +153,7 @@ add_filter( 'the_content', function ( $content ) {
 
 /* Podcast archive: 12 videos per page */
 add_action( 'pre_get_posts', function ( $q ) {
-	if ( ! is_admin() && $q->is_main_query() && $q->is_post_type_archive( 'podcast' ) ) { $q->set( 'posts_per_page', 12 ); }
+	if ( ! is_admin() && $q->is_main_query() && $q->is_post_type_archive( 'podcast' ) ) { $q->set( 'posts_per_page', -1 ); }
 } );
 
 /* Podcast: if a video entry is saved without a title (or "auto"), take the title from YouTube. */
@@ -255,3 +255,24 @@ add_action( 'admin_post_agm_setup_1129', function () {
 	}
 	wp_die( esc_html( implode( ' | ', $out ) ) );
 } );
+
+/* AgriS-thing page: group videos into series, episodes in order.
+ * "Modern Farmer SS2 #3" → season 2, episode 3; "Modern Farmer #4" → season 1, ep 4; teaser → ep 0.
+ * Other videos form the "Nổi bật" group (newest first). */
+function agm_pod_key( $title ) {
+	$t = wp_strip_all_tags( html_entity_decode( $title, ENT_QUOTES, 'UTF-8' ) );
+	if ( ! preg_match( '/modern\s*farmer/i', $t ) ) { return array( 'Nổi bật', 0, 0 ); }
+	$ss = preg_match( '/SS\s*(\d+)/i', $t, $m ) ? (int) $m[1] : 1;
+	$ep = preg_match( '/#\s*(\d+)/', $t, $m ) ? (int) $m[1] : 0;
+	return array( 'Modern Farmer – Mùa ' . $ss, $ss, $ep );
+}
+function agm_pod_groups( $posts ) {
+	$g = array();
+	foreach ( $posts as $p ) { $k = agm_pod_key( $p->post_title ); $g[ $k[0] ]['ss'] = $k[1]; $g[ $k[0] ]['items'][] = array( $k[2], $p ); }
+	uksort( $g, function ( $a, $b ) use ( $g ) { return ( 0 === $g[ $a ]['ss'] ? -1 : 0 ) - ( 0 === $g[ $b ]['ss'] ? -1 : 0 ) ?: $g[ $b ]['ss'] - $g[ $a ]['ss']; } );
+	foreach ( $g as $name => &$grp ) {
+		if ( $grp['ss'] ) { usort( $grp['items'], function ( $a, $b ) { return $a[0] - $b[0]; } ); }
+		$grp = array_map( function ( $i ) { return $i[1]; }, $grp['items'] );
+	}
+	return $g;
+}

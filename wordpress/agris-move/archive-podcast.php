@@ -10,12 +10,13 @@ get_header();
   <section class="band page-band">
     <div class="in stack">
       <div class="stack" style="gap:12px">
-        <h1 class="page-title"><?php echo esc_html( get_theme_mod( 'agm_pod_title', 'Podcast' ) ); ?></h1>
+        <h1 class="page-title"><?php echo esc_html( get_theme_mod( 'agm_pod_title', 'AgriS-thing' ) ); ?></h1>
         <p class="lede"><?php echo esc_html( get_theme_mod( 'agm_pod_lede', 'Những câu chuyện, chia sẻ và khoảnh khắc của người AgriS, xem ngay tại đây.' ) ); ?></p>
       </div>
-      <?php if ( have_posts() ) : ?>
+      <?php global $wp_query; if ( $wp_query->posts ) : foreach ( agm_pod_groups( $wp_query->posts ) as $gname => $gposts ) : ?>
+      <h2 class="vid-group"><?php echo esc_html( $gname ); ?></h2>
       <div class="vid-grid">
-        <?php while ( have_posts() ) : the_post();
+        <?php foreach ( $gposts as $post ) : setup_postdata( $post );
           $url = get_post_meta( get_the_ID(), '_agm_video', true );
           $yt  = agm_yt_id( $url );
           $dur = get_post_meta( get_the_ID(), '_agm_duration', true );
@@ -31,12 +32,12 @@ get_header();
             <span class="playb" aria-hidden="true"></span>
             <?php if ( $dur ) : ?><span class="time"><?php echo esc_html( $dur ); ?></span><?php endif; ?>
           <?php echo $yt ? '</button>' : '</a>'; ?>
-          <h2 class="vid-title"><?php the_title(); ?></h2>
+          <h3 class="vid-title"><?php the_title(); ?></h3>
           <?php if ( has_excerpt() ) : ?><p class="vid-desc"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
         </article>
-        <?php endwhile; ?>
+        <?php endforeach; wp_reset_postdata(); ?>
       </div>
-      <?php the_posts_pagination( array( 'mid_size' => 1, 'prev_text' => 'Trước', 'next_text' => 'Sau' ) ); ?>
+      <?php endforeach; ?>
       <?php else : ?>
       <p class="tk-empty">Video đang được cập nhật. Bạn quay lại sau nhé!</p>
       <?php endif; ?>
