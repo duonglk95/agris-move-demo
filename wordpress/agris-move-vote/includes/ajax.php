@@ -27,7 +27,8 @@ function amv_me_payload( $person ) {
 	$show = '1' === get_option( 'amv_show_counts', '1' );
 	return array(
 		'person' => $person ? array( 'name' => $person->name, 'unit' => $person->unit ) : null,
-		'voted'  => $person ? amv_voted_by( $person->id ) : array(),
+		'voted'  => ( $vid = amv_voter_id() ) ? amv_voted_by( $vid ) : array(),
+		'anon'   => amv_anon_on(),
 		'counts' => $show ? (object) amv_all_counts() : null,
 		'state'  => amv_vote_state(),
 	);
@@ -81,8 +82,14 @@ amv_ajax( 'amv_me', function () {
 amv_ajax( 'amv_vote', function () {
 	amv_check_nonce();
 	$person = amv_current_person();
-	if ( ! $person ) {
+	if ( ! $person && ! amv_anon_on() ) {
 		wp_send_json_error( array( 'message' => 'Hãy đăng nhập để bình chọn.', 'login' => true ), 401 );
+	}
+	if ( ! $person ) {   // guest: at most 60 love/unlove clicks per IP per hour
+		$k = 'amv_g_' . md5( amv_client_ip() );
+		$n = (int) get_transient( $k );
+		if ( $n >= 60 ) { wp_send_json_error( array( 'message' => 'Bạn thao tác hơi nhanh, thử lại sau ít phút nhé.' ), 429 ); }
+		set_transient( $k, $n + 1, HOUR_IN_SECONDS );
 	}
 	$state = amv_vote_state();
 	if ( 'open' !== $state ) {
@@ -92,7 +99,7 @@ amv_ajax( 'amv_vote', function () {
 	if ( ! $mover || ! in_array( get_post_type( $mover ), (array) apply_filters( 'amv_vote_types', array( 'mover' ) ), true ) || 'publish' !== get_post_status( $mover ) ) {
 		wp_send_json_error( array( 'message' => 'Không tìm thấy hồ sơ MOVER này.' ), 404 );
 	}
-	$on = amv_toggle_vote( (int) $person->id, $mover );
+	$on = amv_toggle_vote( amv_voter_id( true ), $mover );
 	$show = '1' === get_option( 'amv_show_counts', '1' );
 	wp_send_json_success( array( 'on' => $on, 'count' => $show ? amv_count_for( $mover ) : null ) );
 } );

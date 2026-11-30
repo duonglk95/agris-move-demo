@@ -289,7 +289,8 @@ function amv_page_settings() {
 	      <tr><th scope="row">Mở thử</th>
 	          <td><label><input type="checkbox" name="amv_force_open" value="1" <?php checked( get_option( 'amv_force_open' ), '1' ); ?>> Cho phép bình chọn ngay, bỏ qua thời gian ở trên (dùng để chạy thử; nhớ tắt và xoá lượt thử trước ngày mở chính thức)</label></td></tr>
 	      <tr><th scope="row">Hiện số lượt love</th>
-	          <td><label><input type="checkbox" name="amv_show_counts" value="1" <?php checked( get_option( 'amv_show_counts', '1' ), '1' ); ?>> Hiện số lượt love trên thẻ MOVER cho người xem</label></td></tr>
+	          <td><label><input type="checkbox" name="amv_show_counts" value="1" <?php checked( get_option( 'amv_show_counts', '1' ), '1' ); ?>> Hiện số lượt love trên thẻ MOVER cho người xem</label><br>
+	          <label><input type="checkbox" name="amv_anon" value="1" <?php checked( get_option( 'amv_anon', '1' ), '1' ); ?>> Bình chọn không cần đăng nhập (mỗi trình duyệt 1 love cho mỗi ảnh)</label></td></tr>
 	    </table>
 	    <?php submit_button( 'Lưu cài đặt' ); ?>
 	  </form>
@@ -316,6 +317,7 @@ add_action( 'admin_post_amv_settings', function () {
 	}
 	update_option( 'amv_force_open', empty( $_POST['amv_force_open'] ) ? '0' : '1' );
 	update_option( 'amv_show_counts', empty( $_POST['amv_show_counts'] ) ? '0' : '1' );
+	update_option( 'amv_anon', empty( $_POST['amv_anon'] ) ? '0' : '1' );
 	amv_back( 'amv-settings', 'Đã lưu cài đặt.' );
 } );
 

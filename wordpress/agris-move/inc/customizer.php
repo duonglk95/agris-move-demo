@@ -23,7 +23,7 @@ add_action( 'customize_register', function ( $wp ) {
 		'label'   => 'Banner TOP 50 MOVERS (16:9)',
 	) ) );
 
-	foreach ( array( 'top50' => 'Hiện TOP 50 MOVERS (menu, trang chủ, footer)', 'wall' => 'Hiện tường "Tiếp sức đội mình" ở mini-site Vào vụ' ) as $k => $lbl ) {
+	foreach ( array( 'top50' => 'Hiện TOP 50 MOVERS (menu, trang chủ, footer)', 'wall' => 'Hiện tường "Tiếp sức đội mình" ở mini-site Vào vụ', 'contest_upload' => 'Khoảnh khắc đội mình: mở khung gửi ảnh dự thi và thể lệ (tắt = thư viện ảnh)' ) as $k => $lbl ) {
 		$wp->add_setting( 'agm_show_' . $k, array( 'default' => false, 'sanitize_callback' => 'wp_validate_boolean' ) );
 		$wp->add_control( 'agm_show_' . $k, array( 'section' => 'agm', 'label' => $lbl, 'type' => 'checkbox' ) );
 	}

@@ -1011,3 +1011,4 @@ a.evx-row:hover .evx-t { color: var(--green); }
 .rel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .rel-head h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); }
 .tk-hero:has(.tk-split) { padding-bottom: clamp(96px, 9vw, 140px) !important; }
+.ct-lib .ct-hero { min-height: 0; padding-bottom: 24px; } .ct-lib .ct-intro { max-width: 640px; } .ct-lib .ct-intro .btn { justify-self: start; margin-top: 6px; }

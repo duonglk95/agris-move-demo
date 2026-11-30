@@ -22,7 +22,8 @@
       const who = $(".amv-who", bar);
       who.hidden = !me.person;
       if (me.person) who.innerHTML = `Xin chào <b></b>${me.person.unit ? " · " : ""}<span></span>`, $("b", who).textContent = me.person.name, $("span", who).textContent = me.person.unit || "";
-      $(".amv-signin", bar).hidden = !!me.person || me.state !== "open";
+      $(".amv-signin", bar).hidden = !!me.person || me.state !== "open" || !!me.anon;
+      bar.hidden = !!me.anon && !me.person;
       $(".amv-signout", bar).hidden = !me.person;
     });
     $$(".amv-love").forEach(b => {
@@ -43,7 +44,7 @@
   };
 
   const vote = async btn => {
-    if (!me.person) return openLogin(() => vote(btn));
+    if (!me.person && !me.anon) return openLogin(() => vote(btn));
     btn.classList.add("busy");
     try {
       const r = await call("amv_vote", { mover: btn.dataset.mover });

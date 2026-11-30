@@ -82,6 +82,7 @@ function agm_save_upload( $field, $parent, $name = '' ) {
 
 function agm_contest_submit() {
 	check_ajax_referer( 'agm_contest', 'nonce' );
+	if ( ! agm_show( 'contest_upload' ) ) { wp_send_json_error( array( 'message' => 'Cuộc thi ảnh đang diễn ra trên Viva Engage.' ), 403 ); }
 	$ip  = sanitize_text_field( $_SERVER['REMOTE_ADDR'] ?? '' );
 	$key = 'agm_ct_' . md5( $ip );
 	if ( get_transient( $key ) ) { wp_send_json_error( array( 'message' => 'Bạn vừa gửi một ảnh. Đợi một phút rồi gửi tiếp nhé.' ), 429 ); }

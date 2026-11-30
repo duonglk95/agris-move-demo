@@ -134,6 +134,46 @@ function amv_set_session( $person_id ) {
 	$_COOKIE[ AMV_COOKIE ] = $value;
 }
 
+/* ---------- guest voting (no sign-in) ----------
+ * When "Bình chọn không cần đăng nhập" is on, a visitor gets a signed random id in a cookie (1 year).
+ * Guest ids start at AMV_GUEST_BASE so they never clash with employee ids. */
+const AMV_GUEST_COOKIE = 'amv_guest';
+const AMV_GUEST_BASE   = 9000000000000000;
+
+function amv_anon_on() {
+	return '1' === get_option( 'amv_anon', '1' );
+}
+
+function amv_guest_id( $create = false ) {
+	if ( ! empty( $_COOKIE[ AMV_GUEST_COOKIE ] ) ) {
+		$p = explode( '|', sanitize_text_field( wp_unslash( $_COOKIE[ AMV_GUEST_COOKIE ] ) ) );
+		if ( 2 === count( $p ) && ctype_digit( $p[0] ) && hash_equals( amv_sign( 'g' . $p[0] ), $p[1] ) ) {
+			return (int) $p[0];
+		}
+	}
+	if ( ! $create ) {
+		return 0;
+	}
+	$id    = AMV_GUEST_BASE + random_int( 1, 900000000000000 );
+	$value = $id . '|' . amv_sign( 'g' . $id );
+	$opts  = array( 'expires' => time() + YEAR_IN_SECONDS, 'path' => COOKIEPATH ? COOKIEPATH : '/', 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax' );
+	if ( COOKIE_DOMAIN ) {
+		$opts['domain'] = COOKIE_DOMAIN;
+	}
+	setcookie( AMV_GUEST_COOKIE, $value, $opts );
+	$_COOKIE[ AMV_GUEST_COOKIE ] = $value;
+	return $id;
+}
+
+/** Who is voting: the signed-in employee, else (guest mode) the visitor's guest id, else 0. */
+function amv_voter_id( $create = false ) {
+	$p = amv_current_person();
+	if ( $p ) {
+		return (int) $p->id;
+	}
+	return amv_anon_on() ? amv_guest_id( $create ) : 0;
+}
+
 function amv_clear_session() {
 	setcookie( AMV_COOKIE, '', array( 'expires' => time() - 3600, 'path' => COOKIEPATH ? COOKIEPATH : '/', 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax' ) );
 	unset( $_COOKIE[ AMV_COOKIE ] );
