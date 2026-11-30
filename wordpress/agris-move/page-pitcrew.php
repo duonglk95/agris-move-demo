@@ -55,7 +55,7 @@ while ( have_posts() ) : the_post();
         <details><summary>Khi nào tôi biết kết quả?</summary><div><p>Sau khi đóng đăng ký (23:59 ngày <?php echo esc_html( wp_date( 'd/m/Y', strtotime( agm_pit_deadline() ) ) ); ?>), ban tổ chức sẽ thông báo kết quả trực tiếp đến bạn qua email hoặc Teams.</p></div></details>
         <details><summary>Tham gia có cần xin phép quản lý không?</summary><div><p>Bạn nên trao đổi trước với quản lý trực tiếp để sắp xếp công việc trong những ngày đi cùng đoàn. Ban tổ chức sẽ phối hợp với đơn vị khi xác nhận danh sách.</p></div></details>
         <details><summary>Chi phí đi lại, ăn ở thế nào?</summary><div><p>Chi phí đi lại, ăn ở trong chuyến đi do chương trình sắp xếp. Nếu có nhu cầu riêng, bạn trao đổi với ban tổ chức khi được xác nhận tham gia.</p></div></details>
-        <details><summary>Tôi muốn sửa thông tin đã đăng ký?</summary><div><p>Bạn bấm Liên hệ chương trình ở cuối trang và ghi email cùng nội dung cần sửa, ban tổ chức sẽ cập nhật giúp bạn.</p></div></details>
+        <details><summary>Tôi muốn sửa thông tin đã đăng ký?</summary><div><p>Bạn bấm nút Góp ý ở đầu trang, ghi email cùng nội dung cần sửa, ban tổ chức sẽ cập nhật giúp bạn.</p></div></details>
       </div>
     </div>
   </section>

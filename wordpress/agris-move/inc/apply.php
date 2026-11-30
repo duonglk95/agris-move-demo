@@ -47,7 +47,7 @@ function agm_apply_submit() {
 	$row = agm_identity( $g( 'name' ), sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ) );
 	if ( ! $row ) { wp_send_json_error( array( 'message' => 'Họ tên và email chưa khớp với danh sách nhân viên. Bạn kiểm tra lại nhé.', 'field' => 'email' ), 403 ); }
 	if ( $old = agm_hs_find( $row->msnv ) ) {
-		wp_send_json_error( array( 'message' => 'Bạn đã nộp hồ sơ ' . agm_hs_code( $old->ID ) . '. Mỗi người một hồ sơ; cần sửa, bạn bấm Liên hệ chương trình ở cuối trang.' ), 409 );
+		wp_send_json_error( array( 'message' => 'Bạn đã nộp hồ sơ ' . agm_hs_code( $old->ID ) . '. Mỗi người một hồ sơ; cần sửa, bạn gửi qua mục Góp ý nhé.' ), 409 );
 	}
 	$spirits = array_values( array_intersect( array_map( 'sanitize_text_field', wp_unslash( (array) ( $_POST['spirits'] ?? array() ) ) ), AGM_SPIRITS ) );
 	$f = array( 'dept' => $g( 'dept' ), 'center' => $g( 'center' ), 'email' => sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ), 'title' => $g( 'title' ),

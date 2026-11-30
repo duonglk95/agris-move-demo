@@ -6,7 +6,6 @@
     <div class="foot-brand">
       <a class="brand" href="<?php echo esc_url( is_front_page() ? '#top' : home_url( '/' ) ); ?>" aria-label="AgriS MOVE – Trang chủ"><img alt="AgriS MOVE" src="<?php echo esc_url( agm_img( 'logo-move.png' ) ); ?>"></a>
       <p>Website văn hoá nội bộ của AgriS-ers.</p>
-      <button type="button" class="btn" data-cf-open>Liên hệ chương trình <?php echo agm_arrow( 'chev' ); // phpcs:ignore ?></button>
     </div>
     <?php agm_footer_sitemap(); ?>
     <small>© <?php echo esc_html( wp_date( 'Y' ) ); ?> AgriS</small>
