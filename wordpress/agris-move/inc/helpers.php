@@ -264,9 +264,10 @@ function agm_throttle( $what, $sec = 60 ) {
 /** Monthly Teams/Zoom backgrounds (Tùy biến → AgriS MOVE). Falls back to the files shipped with the theme. */
 function agm_meeting_bgs() {
 	$out = array();
-	foreach ( array( 'internal' => 'Internal', 'external' => 'External' ) as $k => $lbl ) {
+	foreach ( array( 'internal' => array( 'Internal', 'jpg' ), 'external' => array( 'External', 'png' ) ) as $k => $f ) {
+		$lbl = $f[0];
 		$id  = (int) get_theme_mod( 'agm_bg_' . $k );
-		$url = $id ? wp_get_attachment_url( $id ) : agm_img( 'meeting-bg-' . $k . '.jpg' );
+		$url = $id ? wp_get_attachment_url( $id ) : agm_img( 'meeting-bg-' . $k . '.' . $f[1] );   // original file, never re-encoded
 		$th  = $id ? wp_get_attachment_image_url( $id, 'medium_large' ) : agm_img( 'meeting-bg-' . $k . '-thumb.jpg' );
 		if ( $url ) { $out[] = array( 'label' => $lbl, 'url' => $url, 'thumb' => $th ? $th : $url ); }
 	}
