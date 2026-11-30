@@ -101,7 +101,7 @@ function agm_default_menu() {
 	$items = array(
 		array( 'Vào vụ', $hub ? get_permalink( $hub[0] ) : agm_anchor( 'su-kien' ) ),
 		array( 'AgriS-thing', agm_podcast_url() ),
-		array( 'Bản tin', agm_anchor( 'ban-tin' ) ),
+		array( 'Bản tin', agm_news_url() ),
 	);
 	if ( agm_show( 'top50' ) ) { array_splice( $items, 1, 0, array( array( 'TOP 50 MOVERS', agm_top50_url() ) ) ); }
 	foreach ( $items as $i ) {
@@ -168,7 +168,7 @@ function agm_sub_menu() {
 	if ( $hub ) { $items[] = array( 'Vào vụ', get_permalink( $hub[0] ), false ); }
 	if ( agm_show( 'top50' ) ) { $items[] = array( 'TOP 50 MOVERS', agm_top50_url(), is_page_template( 'page-top50.php' ) || is_singular( 'mover' ) ); }
 	$items[] = array( 'AgriS-thing', agm_podcast_url(), is_post_type_archive( 'podcast' ) || is_singular( 'podcast' ) );
-	$items[] = array( 'Bản tin', home_url( '/#ban-tin' ), false );
+	$items[] = array( 'Bản tin', agm_news_url(), is_page_template( 'page-ban-tin.php' ) || is_singular( 'post' ) );
 	foreach ( $items as $i ) {
 		printf( '<a href="%s"%s>%s</a>', esc_url( $i[1] ), $i[2] ? ' aria-current="page"' : '', esc_html( $i[0] ) );
 	}
@@ -224,7 +224,7 @@ function agm_footer_sitemap() {
 	$more[] = array( 'AgriS-thing', agm_podcast_url() );
 	$th = agm_page_by_template( 'page-townhall.php' );
 	// Góp ý is a button in its own footer column (footer.php), not a sitemap link
-	$more[] = array( 'Bản tin', home_url( '/#ban-tin' ) );
+	$more[] = array( 'Bản tin', agm_news_url() );
 	$cols[] = array( 'Khám phá', $more );
 	echo '<div class="foot-map">';
 	foreach ( $cols as $c ) {
@@ -272,4 +272,29 @@ function agm_meeting_bgs() {
 		if ( $url ) { $out[] = array( 'label' => $lbl, 'url' => $url, 'thumb' => $th ? $th : $url ); }
 	}
 	return $out;
+}
+
+/* ---------- Bản tin ---------- */
+function agm_news_url() {
+	$u = agm_page_by_template( 'page-ban-tin.php' );
+	return $u ? $u : home_url( '/#ban-tin' );
+}
+/** One news card (same look as the homepage "Bản tin MOVE" cards). */
+function agm_news_card( $p, $delay = '' ) {
+	$cats = array_values( array_filter( get_the_category( $p->ID ), function ( $c ) { return (int) $c->term_id !== (int) get_option( 'default_category' ); } ) );
+	$img  = has_post_thumbnail( $p ) ? get_the_post_thumbnail_url( $p, 'agm-card' ) : agm_img( 'demo-news-1.jpg' );
+	$url  = get_permalink( $p );
+	printf( '<article%s><a class="thumb card" href="%s" aria-label="%s"><img alt="" loading="lazy" src="%s">%s</a><time datetime="%s">%s</time><h3>%s</h3><a class="more" href="%s">Xem thêm %s</a></article>',
+		$delay !== '' ? ' data-rv="' . esc_attr( $delay ) . '"' : '', esc_url( $url ), esc_attr( get_the_title( $p ) ), esc_url( $img ),
+		$cats ? '<span class="chip">' . esc_html( $cats[0]->name ) . '</span>' : '', esc_attr( get_the_date( 'Y-m-d', $p ) ), esc_html( get_the_date( 'd/m/Y', $p ) ),
+		esc_html( get_the_title( $p ) ), esc_url( $url ), agm_arrow() ); // phpcs:ignore
+}
+/** Related posts: same category first, then the latest ones. */
+function agm_related_posts( $id, $n = 3 ) {
+	$cats = wp_get_post_categories( $id );
+	$got  = $cats ? get_posts( array( 'numberposts' => $n, 'category__in' => $cats, 'post__not_in' => array( $id ) ) ) : array();
+	if ( count( $got ) < $n ) {
+		$got = array_merge( $got, get_posts( array( 'numberposts' => $n - count( $got ), 'post__not_in' => array_merge( array( $id ), wp_list_pluck( $got, 'ID' ) ) ) ) );
+	}
+	return $got;
 }

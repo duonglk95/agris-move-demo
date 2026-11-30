@@ -138,6 +138,7 @@ $cover = function ( $post, $demo, $size = 'agm-card' ) {
             <article data-rv="<?php echo esc_attr( 0.05 + $i * 0.13 ); ?>"><a class="thumb card" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $title ); ?>"><img alt="" src="<?php echo esc_url( $cover( $n, $demo_news[ $i ][1] ) ); ?>"><?php if ( $chip ) : ?><span class="chip"><?php echo esc_html( $chip ); ?></span><?php endif; ?></a><?php if ( $date ) : ?><time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $n ) ); ?>"><?php echo esc_html( $date ); ?></time><?php endif; ?><h3><?php echo esc_html( $title ); ?></h3><a class="more" href="<?php echo esc_url( $url ); ?>">Xem thêm <?php echo agm_arrow(); // phpcs:ignore ?></a></article>
         <?php endfor; ?>
       </div>
+      <a class="more" href="<?php echo esc_url( agm_news_url() ); ?>" style="justify-self:start">Xem tất cả bài viết <?php echo agm_arrow(); // phpcs:ignore ?></a>
     </div>
   </section>
 </main>

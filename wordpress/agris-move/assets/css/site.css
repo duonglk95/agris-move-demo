@@ -997,3 +997,16 @@ a.evx-row:hover .evx-t { color: var(--green); }
 .foot-fb p { margin: 0; color: #3d5a4a; font-size: 14px; line-height: 1.5; }
 @media (max-width: 960px) { .foot .foot-in { grid-template-columns: 1fr 2fr; } .foot-fb { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .foot .foot-in { grid-template-columns: 1fr; } }
+
+/* Bản tin archive + related posts */
+.nw-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.nw-filter a { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1.5px solid #d3e8da; color: var(--deep); font: 700 14px/1 var(--body); text-decoration: none; }
+.nw-filter a:hover { border-color: var(--green); }
+.nw-filter a[aria-current] { background: var(--green); border-color: var(--green); color: #fff; }
+.nw-grid { row-gap: 40px; }
+.nw-pages { display: flex; gap: 8px; flex-wrap: wrap; }
+.nw-pages .page-numbers { padding: 8px 14px; border-radius: 10px; background: #fff; color: var(--deep); text-decoration: none; font-weight: 700; }
+.nw-pages .page-numbers.current { background: var(--green); color: #fff; }
+.rel-band { background: linear-gradient(180deg, transparent, #eaf5ee); padding-top: 24px; }
+.rel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.rel-head h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); }

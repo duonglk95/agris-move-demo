@@ -8,7 +8,7 @@ while ( have_posts() ) :
 	the_post();
 	$type = get_post_type();
 	$back = array(
-		'post'    => array( get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : agm_anchor( 'ban-tin' ), 'Bản tin MOVE' ),
+		'post'    => array( agm_news_url(), 'Bản tin MOVE' ),
 		'podcast' => array( get_post_type_archive_link( 'podcast' ), 'AgriS-thing' ),
 		'mover'   => array( agm_top50_url() . '#cac-mover', 'TOP 50 MOVERS' ),
 	);
@@ -31,6 +31,14 @@ while ( have_posts() ) :
       <div class="entry"><?php the_content(); ?></div>
     </div>
   </article>
+  <?php if ( 'post' === $type && ( $rel = agm_related_posts( get_the_ID() ) ) ) : ?>
+  <section class="band rel-band" aria-labelledby="relH">
+    <div class="in stack">
+      <div class="rel-head"><h2 id="relH">Bài viết liên quan</h2><a class="more" href="<?php echo esc_url( agm_news_url() ); ?>">Tất cả bài viết <?php echo agm_arrow(); // phpcs:ignore ?></a></div>
+      <div class="news"><?php foreach ( $rel as $r ) { agm_news_card( $r ); } ?></div>
+    </div>
+  </section>
+  <?php endif; ?>
 </main>
 	<?php
 endwhile;
