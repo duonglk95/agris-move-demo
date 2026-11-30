@@ -57,7 +57,7 @@
     try { const r = await post(chk, "agm_pit_check"); if (r.success) { r.data.again = true; show(r.data); } else { m.textContent = r.data.message; m.hidden = false; } }
     catch { m.textContent = "Chưa tra cứu được, bạn thử lại nhé."; m.hidden = false; }
   });
-  document.getElementById("pitDown").addEventListener("click", () => document.getElementById("pitCard").toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "the-pit-crew.png"; a.click(); }, "image/png"));
+  document.getElementById("pitDown").addEventListener("click", () => document.getElementById("pitCard").toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "the-tram-sac.png"; a.click(); }, "image/png"));
   document.getElementById("pitCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(share); } catch {} document.getElementById("pitCopied").hidden = false; });
 })();
 

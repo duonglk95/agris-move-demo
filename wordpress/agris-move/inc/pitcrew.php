@@ -172,7 +172,7 @@ add_action( 'admin_post_agm_pit_csv', function () {
 	if ( ! current_user_can( 'edit_posts' ) ) { wp_die( 'Không có quyền.' ); }
 	check_admin_referer( 'agm_pit_csv' );
 	$tours = agm_pit_tours();
-	header( 'Content-Type: text/csv; charset=utf-8' ); header( 'Content-Disposition: attachment; filename="pit-crew-' . wp_date( 'Ymd' ) . '.csv"' );
+	header( 'Content-Type: text/csv; charset=utf-8' ); header( 'Content-Disposition: attachment; filename="tram-sac-' . wp_date( 'Ymd' ) . '.csv"' );
 	$out = fopen( 'php://output', 'w' ); fwrite( $out, "\xEF\xBB\xBF" );
 	$head = array( '#', 'Họ tên', 'MSNV', 'Đơn vị (HR)', 'Center', 'Vai trò', 'Ngày đăng ký' );
 	foreach ( $tours as $t ) { $head[] = $t[0]; }
@@ -190,5 +190,13 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_page_template( 'page-pitcrew.php' ) ) {
 		wp_enqueue_script( 'agm-pit', get_template_directory_uri() . '/assets/js/pitcrew.js', array( 'agm-site' ), agm_asset_ver( '/assets/js/pitcrew.js' ), true );
 		wp_localize_script( 'agm-pit', 'AGP', array( 'ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'agm_pit' ), 'tags' => AGM_HASHTAGS ) );
+	}
+} );
+
+// Old address (/pit-crew/) → the renamed Trạm sạc page.
+add_action( 'template_redirect', function () {
+	if ( is_404() && false !== strpos( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), 'pit-crew' ) ) {
+		$p = get_pages( array( 'meta_key' => '_wp_page_template', 'meta_value' => 'page-pitcrew.php', 'number' => 1 ) );
+		if ( $p ) { wp_safe_redirect( get_permalink( $p[0] ), 301 ); exit; }
 	}
 } );
