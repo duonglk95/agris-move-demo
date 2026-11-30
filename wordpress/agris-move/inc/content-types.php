@@ -202,7 +202,7 @@ add_action( 'admin_menu', function () {
 			<?php wp_nonce_field( 'agm_yt_import' ); ?><input type="hidden" name="action" value="agm_yt_import">
 			<input type="url" name="url" class="regular-text" required placeholder="https://www.youtube.com/playlist?list=…"> <button class="button button-primary">Nhập</button>
 		</form>
-		<?php if ( current_user_can( 'manage_options' ) ) : ?><p style="margin-top:2em"><a id="agm-setup-1129" class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=agm_setup_1129' ), 'agm_setup_1129' ) ); ?>">Chạy thiết lập nội dung 29/11</a></p><?php endif; ?>
+		<?php if ( current_user_can( 'manage_options' ) ) : ?><p><a id="agm-setup-1130" class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=agm_setup_1130' ), 'agm_setup_1130' ) ); ?>">Cập nhật lịch vào vụ 30/11</a></p><p style="margin-top:2em"><a id="agm-setup-1129" class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=agm_setup_1129' ), 'agm_setup_1129' ) ); ?>">Chạy thiết lập nội dung 29/11</a></p><?php endif; ?>
 		</div>
 		<?php
 	} );
@@ -276,3 +276,22 @@ function agm_pod_groups( $posts ) {
 	}
 	return $g;
 }
+
+/* One-off 30/11: factory start dates as small events; teaser v11 on the Vào vụ hub (?video=attachment URL). */
+add_action( 'admin_post_agm_setup_1130', function () {
+	if ( ! current_user_can( 'manage_options' ) ) { wp_die( 'Không có quyền.' ); }
+	check_admin_referer( 'agm_setup_1130' );
+	$out = array();
+	foreach ( get_posts( array( 'post_type' => 'su_kien', 'post_status' => 'any', 'numberposts' => -1 ) ) as $e ) {
+		if ( '' !== get_post_meta( $e->ID, '_agm_place', true ) && false !== stripos( get_post_meta( $e->ID, '_agm_place', true ), 'Vào vụ tại' ) ) { wp_delete_post( $e->ID, true ); $out[] = 'del' . $e->ID; }
+	}
+	$hub = get_posts( array( 'post_type' => 'page', 'meta_key' => '_wp_page_template', 'meta_value' => 'page-event-hub.php', 'numberposts' => 1 ) );
+	foreach ( array( 'TTC Attapeu' => '2026-11-24', 'AgriS Gia Lai' => '2026-11-28', 'TTCS' => '2026-11-29', 'AgriS Kasekam' => '2026-11-29', 'AgriS Ninh Hòa' => '2026-11-29', 'AgriS Phan Rang' => '2026-11-30', 'AgriS Tây Ninh' => '2026-12-08' ) as $f => $d ) {
+		$id = wp_insert_post( array( 'post_type' => 'su_kien', 'post_status' => 'publish', 'post_title' => 'Vào vụ 2026–2027' ) );
+		foreach ( array( '_agm_at' => $d . 'T07:00', '_agm_end' => '', '_agm_allday' => '1', '_agm_key' => '', '_agm_place' => 'Vào vụ tại ' . $f, '_agm_page' => $hub ? $hub[0]->ID : 0 ) as $k => $v ) { update_post_meta( $id, $k, $v ); }
+		$out[] = 'ev' . $id;
+	}
+	$v = isset( $_GET['video'] ) ? esc_url_raw( wp_unslash( $_GET['video'] ) ) : '';
+	if ( $v && $hub ) { update_post_meta( $hub[0]->ID, 'hero_video', $v ); $out[] = 'video'; }
+	wp_die( esc_html( implode( ' | ', $out ) ) );
+} );
