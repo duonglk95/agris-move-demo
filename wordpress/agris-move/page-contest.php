@@ -43,7 +43,7 @@ while ( have_posts() ) : the_post();
   <?php endif; ?>
   <section class="band ct-gal" id="thu-vien">
     <div class="in">
-      <div class="st-head"><div class="st-title"><?php if ( $agm_up ) : ?><h2 class="gt">Bình chọn ảnh</h2><?php else : ?><h1 class="gt"><?php the_title(); ?></h1><p class="ct-lede">Những khoảnh khắc đẹp của đội mình trong mùa Vào vụ. Thả love cho bức ảnh bạn thích, không cần đăng nhập!</p><img class="st-abi" src="<?php echo esc_url( agm_img( 'abi-camera-1.webp' ) ); ?>" alt="" aria-hidden="true"><?php endif; ?></div>
+      <div class="st-head"><div class="st-title"><?php if ( $agm_up ) : ?><h2 class="gt">Bình chọn ảnh</h2><?php else : ?><h1 class="gt"><?php the_title(); ?></h1><img class="st-abi" src="<?php echo esc_url( agm_img( 'abi-camera-1.webp' ) ); ?>" alt="" aria-hidden="true"><?php endif; ?></div>
         <nav class="st-sort"><a href="?xep=new#thu-vien"<?php echo 'new' === $order ? ' aria-current="true"' : ''; ?>>Mới nhất</a><a href="?xep=love#thu-vien"<?php echo 'love' === $order ? ' aria-current="true"' : ''; ?>>Được yêu thích nhất</a></nav></div>
       <?php if ( function_exists( 'amv_bar' ) ) { echo amv_bar(); } // phpcs:ignore ?>
       <?php if ( $items ) : ?>
