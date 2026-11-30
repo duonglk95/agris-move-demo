@@ -28,6 +28,13 @@ add_action( 'customize_register', function ( $wp ) {
 		$wp->add_control( 'agm_show_' . $k, array( 'section' => 'agm', 'label' => $lbl, 'type' => 'checkbox' ) );
 	}
 
+	$wp->add_setting( 'agm_bg_title', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp->add_control( 'agm_bg_title', array( 'section' => 'agm', 'label' => 'Background họp – tiêu đề (để trống: "Background họp tháng N")' ) );
+	foreach ( array( 'internal' => 'Background họp – Internal', 'external' => 'Background họp – External' ) as $k => $lbl ) {
+		$wp->add_setting( 'agm_bg_' . $k, array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
+		$wp->add_control( new WP_Customize_Media_Control( $wp, 'agm_bg_' . $k, array( 'section' => 'agm', 'label' => $lbl, 'mime_type' => 'image' ) ) );
+	}
+
 	$wp->add_setting( 'agm_top50_text', array(
 		'default'           => 'Mỗi cá nhân đều là một “động lực tăng trưởng”. TOP 50 MOVERS vinh danh những con người không ngừng chủ động kiến tạo giá trị, đại diện cho văn hoá MOVE của AgriS.',
 		'sanitize_callback' => 'sanitize_textarea_field',
