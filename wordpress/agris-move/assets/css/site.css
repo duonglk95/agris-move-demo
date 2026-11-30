@@ -100,7 +100,6 @@ body.admin-bar .top { top: 32px; }
 .story .h2 { display: block; margin: 0; font: 800 20px/1.25 "Plus Jakarta Sans", "Segoe UI", sans-serif; color: #fff; text-wrap: balance; }
 .story p { margin: 0; font: 400 14px/1.6 "Be Vietnam Pro", sans-serif; color: rgba(234,246,239,.8); max-width: 60ch; }
 @media (prefers-reduced-motion: reduce) { .hero-cta, .kick, .hint { transition: none; } .story { transition: none; } }
-#chapters { display: none; }
 /* the wave seam below the hero covers its last ~90px */
 .stage .hero-cta { bottom: 92px; }
 .stage .replay { bottom: 88px; }

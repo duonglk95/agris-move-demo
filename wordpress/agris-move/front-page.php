@@ -32,7 +32,6 @@ $cover = function ( $post, $demo, $size = 'agm-card' ) {
     </div>
     <div hidden><button id="play" type="button">Tạm dừng</button></div>
     <button class="replay" id="replay" type="button" aria-label="Xem lại từ đầu" title="Xem lại từ đầu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg></button>
-    <div id="chapters" hidden></div>
     </div>
   </div>
 

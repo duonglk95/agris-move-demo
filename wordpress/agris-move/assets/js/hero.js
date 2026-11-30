@@ -23,24 +23,9 @@
   const T = { p2: 6, storm0: 6.4, lead: 7.4, storm1: 11.8, p3: 12, p4: 19, rotEnd: 21.4, merge: 21.6, word: 21.9,
               m1: 23.15, m2: 23.3, m3: 23.45, settle: 26.6, cta: 28.2, hold: 1e9, end: 1e9 };
   const START = 4.2;   // the scattered opening is trimmed: playback joins it shortly before the storm
-  const CHAPTERS = [
-    { n: "01", label: "Những chuyển động riêng lẻ", a: 0, b: T.p2 },
-    { n: "02", label: "Dẫn lối giữa thử thách", a: T.p2, b: T.p3 },
-    { n: "03", label: "Cùng nhau vào đội hình", a: T.p3, b: T.p4 },
-    { n: "04", label: "Chuyển hóa thành MOVE", a: T.p4, b: T.end },
-  ];
   const MSG = ["Lãnh đạo làm gương", "Môi trường tích cực", "Đội ngũ cùng hành động"];
   // each message appears inside the story, at the moment it happens: [text, in, out]
   const STORY = [[MSG[0], 8.3, 13.6], [MSG[1], 14.7, 18.2], [MSG[2], 19.25, 21.35]];
-  // why each message: one plain sentence tying it to what the birds are doing on screen
-  // the story told in a warmer voice: what the viewer sees, then what it means
-  const WHY = [
-    ["Khi bầu trời nổi giông, có một cánh chim chọn bay lên trước.", "Không phải để đi một mình, mà để cả đàn nhìn thấy đường."],
-    ["Một cơn gió ngược quật tới, có bạn bị hất chệch khỏi hàng.", "Hai đồng đội lập tức bay lên chắn trước, chia gió để bạn kịp lấy lại thăng bằng."],
-    ["Không ai bị bỏ lại phía sau.", "Mười lăm đôi cánh, một nhịp đập, cùng vút về phía bình minh."],
-  ];
-  const TAG = ["Người mở đường", "Chia gió cho đồng đội", "Cùng một nhịp bay"];
-  const HURT_TAG = "Bị gió quật chệch hướng";
   // the longer telling shown when a message is opened on the final frame
   const TELL = [
     { kicker: "Lãnh đạo làm gương", title: "Người lãnh đạo tại AgriS tiên phong trong mọi hoạt động, kiến tạo môi trường để đội ngũ phát triển.", body: "Tiên phong trong hành động, chính trực trong quyết định, dám lắng nghe ý kiến khác biệt và tạo cảm giác an toàn để nhân viên lên tiếng. Văn hoá không xây bằng khẩu hiệu, mà hình thành từ những hành vi làm gương mỗi ngày của người lãnh đạo." },
@@ -782,14 +767,6 @@
   }
   let playing = true, last = null, acc = 0;
   const playBtn = document.getElementById("play");
-  const chapEl = document.getElementById("chapters");
-  CHAPTERS.forEach((c, j) => {
-    const btn = document.createElement("button");
-    btn.className = "chap"; btn.type = "button"; btn.id = "chap" + j;
-    btn.innerHTML = `<b>${c.n}</b><span class="lbl">${c.label}</span><span class="bar"><i></i></span>`;
-    btn.addEventListener("click", () => { seek(c.a); setPlaying(true); });
-    chapEl.appendChild(btn);
-  });
   function setPlaying(p) { playing = p; playBtn.textContent = p ? "Tạm dừng" : "Phát"; last = null; }
   playBtn.addEventListener("click", () => setPlaying(!playing));
   document.getElementById("replay").addEventListener("click", () => { seek(START); setPlaying(true); });
@@ -800,14 +777,6 @@
   }
   window.addEventListener("resize", resize);
 
-  function updateRail() {
-    CHAPTERS.forEach((c, j) => {
-      const el = document.getElementById("chap" + j);
-      const on = t >= c.a && t < c.b;
-      el.setAttribute("aria-current", on ? "true" : "false");
-      el.querySelector(".bar i").style.width = (prog(t, c.a, c.b) * 100).toFixed(1) + "%";
-    });
-  }
   function applyView() {
     const s = Math.min(cv.width / LW, cv.height / LH), ox = (cv.width - LW * s) / 2, oy = (cv.height - LH * s) / 2;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = P.ground; ctx.fillRect(0, 0, cv.width, cv.height);
@@ -840,7 +809,6 @@
     }
     applyView();
     render(t); fade(t);
-    updateRail();
     requestAnimationFrame(frame);
   }
   // ---------- the small story frame opened from the final messages ----------
@@ -948,7 +916,7 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape") hide(true); });
   })();
 
-  window.__seek = (x) => { seek(x); setPlaying(false); applyView(); render(t); fade(t); updateRail(); };
+  window.__seek = (x) => { seek(x); setPlaying(false); applyView(); render(t); fade(t); };
 
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const start = () => {
