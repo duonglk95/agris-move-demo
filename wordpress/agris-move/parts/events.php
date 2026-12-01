@@ -5,20 +5,26 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $evg   = agm_event_groups();
-$wd    = array( 'CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7' );
-$keys  = array_values( array_filter( $evg['live'], function ( $e ) { return $e['key']; } ) );
-$list  = array_merge( array_values( array_filter( $evg['live'], function ( $e ) { return ! $e['key']; } ) ), $evg['soon'] );
+$bigk  = function ( $e ) { return $e['key'] && $e['img']; };
+$keys  = array_values( array_filter( $evg['live'], $bigk ) );
+$live  = array_values( array_filter( $evg['live'], function ( $e ) use ( $bigk ) { return ! $bigk( $e ); } ) );
+$list  = $evg['soon'];
 $bgs   = agm_meeting_bgs();
-$row   = function ( $e ) use ( $wd ) {
-	$live = $e['start'] <= time();
+$row   = function ( $e, $on = false ) {
 	$days = (int) ceil( ( $e['start'] - time() ) / DAY_IN_SECONDS );
 	$tag  = $e['url'] ? 'a' : 'div';
-	printf( '<li><%1$s class="evx-row"%2$s><span class="evx-d"><b>%3$s</b>Th%4$s · %5$s</span><span class="evx-t">%6$s<small>%7$s</small></span></%1$s></li>',
-		$tag, $e['url'] ? ' href="' . esc_url( $e['url'] ) . '"' : '', esc_html( wp_date( 'd', $e['start'] ) ), esc_html( wp_date( 'n', $e['start'] ) ),
-		esc_html( $wd[ (int) wp_date( 'w', $e['start'] ) ] ), esc_html( $e['place'] ? $e['place'] : $e['title'] ),
-		$live ? '<i class="ev-dot"></i>Đang diễn ra' : esc_html( $days <= 1 ? 'Ngày mai' : 'Còn ' . $days . ' ngày' ) );
+	if ( $on ) {
+		$left = (int) ceil( ( $e['end'] - time() ) / DAY_IN_SECONDS );
+		$sub  = '<i class="ev-dot"></i>Đang diễn ra' . ( $left > 1 && $left < 60 ? ' · còn ' . $left . ' ngày' : '' );
+	} else {
+		$sub = esc_html( $days <= 1 ? 'Ngày mai' : 'Còn ' . $days . ' ngày' );
+	}
+	printf( '<li><%1$s class="evx-row%2$s"%3$s><span class="evx-d"><b>%4$s</b></span><span class="evx-t">%5$s<small>%6$s</small></span>%7$s</%1$s></li>',
+		$tag, $on ? ' is-live' : '', $e['url'] ? ' href="' . esc_url( $e['url'] ) . '"' : '', esc_html( wp_date( 'd/m', $e['start'] ) ),
+		esc_html( $e['place'] ? $e['place'] : $e['title'] ), $sub,
+		$on && $e['url'] ? '<span class="evx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>' : '' );
 };
-if ( ! $keys && ! $list ) : ?><p class="ev-empty" data-rv>Sự kiện mới sẽ sớm cập nhật.</p><?php endif; ?>
+if ( ! $keys && ! $live && ! $list ) : ?><p class="ev-empty" data-rv>Sự kiện mới sẽ sớm cập nhật.</p><?php endif; ?>
       <div class="evx<?php echo $keys ? '' : ' no-key'; ?>" data-rv=".08">
         <?php if ( $keys ) : ?>
         <div class="evx-main">
@@ -34,10 +40,18 @@ if ( ! $keys && ! $list ) : ?><p class="ev-empty" data-rv>Sự kiện mới sẽ
         </div>
         <?php endif; ?>
         <aside class="evx-side"><div class="evx-sidein">
-          <?php if ( $list ) : ?>
+          <?php if ( $live || $list ) : ?>
           <div class="evx-box evx-up">
-            <h3 class="evx-h">Sắp diễn ra</h3>
-            <ul class="evx-list" tabindex="0" aria-label="Danh sách sự kiện sắp diễn ra"><?php foreach ( $list as $e ) { $row( $e ); } ?></ul>
+            <div class="evx-scroll" tabindex="0" aria-label="Danh sách sự kiện">
+              <?php if ( $live ) : ?>
+              <h3 class="evx-h">Đang diễn ra</h3>
+              <ul class="evx-list evx-now"><?php foreach ( $live as $e ) { $row( $e, true ); } ?></ul>
+              <?php endif; ?>
+              <?php if ( $list ) : ?>
+              <h3 class="evx-h"<?php echo $live ? ' style="margin-top:14px"' : ''; ?>>Sắp diễn ra</h3>
+              <ul class="evx-list"><?php foreach ( $list as $e ) { $row( $e ); } ?></ul>
+              <?php endif; ?>
+            </div>
           </div>
           <?php endif; ?>
           <?php if ( $bgs ) : ?>
