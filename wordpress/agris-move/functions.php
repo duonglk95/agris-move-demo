@@ -22,6 +22,7 @@ require get_template_directory() . '/inc/townhall.php';
 require get_template_directory() . '/inc/export.php';
 require get_template_directory() . '/inc/meeting-bg.php';
 require get_template_directory() . '/inc/editor.php';
+require get_template_directory() . '/inc/patterns.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
