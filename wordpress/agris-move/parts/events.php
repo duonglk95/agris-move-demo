@@ -40,8 +40,10 @@ if ( ! $keys && ! $live && ! $list ) : ?><p class="ev-empty" data-rv>Sự kiện
         </div>
         <?php endif; ?>
         <aside class="evx-side"><div class="evx-sidein">
+          <?php if ( $live || $list || $bgs ) : ?>
+          <div class="evx-box evx-one">
           <?php if ( $live || $list ) : ?>
-          <div class="evx-box evx-up">
+          <div class="evx-up">
             <div class="evx-scroll" tabindex="0" aria-label="Danh sách sự kiện">
               <?php if ( $live ) : ?>
               <h3 class="evx-h">Đang diễn ra</h3>
@@ -55,13 +57,15 @@ if ( ! $keys && ! $live && ! $list ) : ?><p class="ev-empty" data-rv>Sự kiện
           </div>
           <?php endif; ?>
           <?php if ( $bgs ) : ?>
-          <div class="evx-box evx-bg">
+          <div class="evx-bg">
             <h3 class="evx-h"><?php echo esc_html( get_theme_mod( 'agm_bg_title', '' ) ?: 'Meeting Background' ); ?></h3>
             <div class="evx-bgs">
               <?php foreach ( $bgs as $b ) : ?>
               <a href="<?php echo esc_url( $b['url'] ); ?>" download class="evx-bgi"><img src="<?php echo esc_url( $b['thumb'] ); ?>" alt="" loading="lazy"><span><?php echo esc_html( $b['label'] ); ?> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span></a>
               <?php endforeach; ?>
             </div>
+          </div>
+          <?php endif; ?>
           </div>
           <?php endif; ?>
         </div></aside>
