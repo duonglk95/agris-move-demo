@@ -67,7 +67,7 @@
         '<form novalidate>' +
           '<label>Họ và tên<input name="name" maxlength="60" autocomplete="name" required></label>' +
           '<label>Email công ty<input name="email" type="email" maxlength="100" autocomplete="email" inputmode="email" required></label>' +
-          '<label>Điều ước của bạn <small data-n>0/280</small><textarea name="wish" maxlength="280" rows="4" required placeholder="Năm 2027, mình ước…"></textarea></label>' +
+          '<label><span>Điều ước của bạn <small data-n>0/280</small></span><textarea name="wish" maxlength="280" rows="4" required placeholder="Năm 2027, mình ước…"></textarea></label>' +
           '<input class="xm-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           '<p class="xm-msg" role="status" hidden></p>' +
           '<button class="xm-send" type="submit"><span>Gửi tới Bắc Cực</span></button>' +
