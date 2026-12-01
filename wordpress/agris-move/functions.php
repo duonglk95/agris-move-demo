@@ -52,3 +52,20 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_script( 'agm-top50', $uri . '/js/top50.js', array(), agm_asset_ver( '/assets/js/top50.js' ), true );
 	}
 } );
+
+/* Tab icon + tab title: "AgriS Move | Create Forward" on the home page, "Trang | AgriS Move" elsewhere. */
+function agm_favicon_links() {
+	if ( has_site_icon() ) { return; }
+	printf( '<link rel="icon" type="image/png" sizes="32x32" href="%1$s"><link rel="icon" type="image/png" sizes="512x512" href="%2$s"><link rel="apple-touch-icon" href="%3$s">' . "\n",
+		esc_url( agm_img( 'favicon-32.png' ) ), esc_url( agm_img( 'favicon-512.png' ) ), esc_url( agm_img( 'favicon-180.png' ) ) );
+}
+add_action( 'wp_head', 'agm_favicon_links', 2 );
+add_action( 'admin_head', 'agm_favicon_links' );
+add_action( 'login_head', 'agm_favicon_links' );
+add_filter( 'document_title_separator', function () { return '|'; } );
+add_filter( 'document_title_parts', function ( $p ) {
+	if ( is_front_page() ) { return array( 'title' => 'AgriS Move', 'tagline' => 'Create Forward' ); }
+	$p['site'] = 'AgriS Move';
+	unset( $p['tagline'] );
+	return $p;
+} );
