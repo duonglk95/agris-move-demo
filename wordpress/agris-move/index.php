@@ -46,7 +46,7 @@ if ( is_search() ) {
               ?>
               <article>
                 <a class="thumb card" href="<?php the_permalink(); ?>" aria-label="<?php the_title_attribute(); ?>">
-                  <?php if ( has_post_thumbnail() ) : the_post_thumbnail( 'agm-card', array( 'alt' => '' ) ); else : ?><img alt="" src="<?php echo esc_url( agm_img( 'demo-news-1.jpg' ) ); ?>"><?php endif; ?>
+                  <?php if ( has_post_thumbnail() ) : the_post_thumbnail( 'large', array( 'alt' => '', 'style' => 'object-position:50% ' . agm_focus_y( get_the_ID() ) . '%' ) ); else : ?><img alt="" src="<?php echo esc_url( agm_img( 'demo-news-1.jpg' ) ); ?>"><?php endif; ?>
                   <?php if ( $cats ) : ?><span class="chip"><?php echo esc_html( $cats[0]->name ); ?></span><?php endif; ?>
                 </a>
                 <time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'd/m/Y' ) ); ?></time>
