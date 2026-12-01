@@ -191,16 +191,29 @@ function agm_yt_import_playlist( $list ) {
 	}
 	return $added;
 }
+/** Add one YouTube video (title from YouTube). Returns 1 if added, 0 if it was already there. */
+function agm_yt_add_video( $url ) {
+	$vid = agm_yt_id( $url );
+	if ( ! $vid ) { return new WP_Error( 'url', 'Link YouTube không hợp lệ.' ); }
+	$dup = get_posts( array( 'post_type' => 'podcast', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_query' => array( array( 'key' => '_agm_video', 'value' => $vid, 'compare' => 'LIKE' ) ) ) );
+	if ( $dup ) { return 0; }
+	$url = 'https://www.youtube.com/watch?v=' . $vid;
+	$t   = agm_yt_title( $url );
+	$id  = wp_insert_post( array( 'post_type' => 'podcast', 'post_status' => 'publish', 'post_title' => $t ? $t : $vid ) );
+	if ( ! $id || is_wp_error( $id ) ) { return new WP_Error( 'insert', 'Không tạo được video.' ); }
+	update_post_meta( $id, '_agm_video', $url );
+	return 1;
+}
 add_action( 'admin_menu', function () {
 	add_submenu_page( 'edit.php?post_type=podcast', 'Nhập playlist YouTube', 'Nhập playlist YouTube', 'edit_posts', 'agm-yt-import', function () {
 		$msg = isset( $_GET['agm_msg'] ) ? sanitize_text_field( wp_unslash( $_GET['agm_msg'] ) ) : '';
 		?>
 		<div class="wrap"><h1>Nhập playlist YouTube</h1>
 		<?php if ( $msg ) : ?><div class="notice notice-info"><p><?php echo esc_html( $msg ); ?></p></div><?php endif; ?>
-		<p>Dán link playlist công khai. Hệ thống thêm các video chưa có (tối đa 15 video mới nhất của playlist), tiêu đề lấy từ YouTube.</p>
+		<p>Dán link playlist công khai, hoặc link một video. Hệ thống thêm các video chưa có (playlist: tối đa 15 video mới nhất), tiêu đề lấy từ YouTube.</p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<?php wp_nonce_field( 'agm_yt_import' ); ?><input type="hidden" name="action" value="agm_yt_import">
-			<input type="url" name="url" class="regular-text" required placeholder="https://www.youtube.com/playlist?list=…"> <button class="button button-primary">Nhập</button>
+			<input type="url" name="url" class="regular-text" required placeholder="Link playlist hoặc link video YouTube"> <button class="button button-primary">Nhập</button>
 		</form>
 		<?php if ( current_user_can( 'manage_options' ) ) : ?><p><a id="agm-setup-1130" class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=agm_setup_1130' ), 'agm_setup_1130' ) ); ?>">Cập nhật lịch vào vụ 30/11</a></p><p style="margin-top:2em"><a id="agm-setup-1129" class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=agm_setup_1129' ), 'agm_setup_1129' ) ); ?>">Chạy thiết lập nội dung 29/11</a></p><?php endif; ?>
 		</div>
@@ -212,7 +225,7 @@ add_action( 'admin_post_agm_yt_import', function () {
 	check_admin_referer( 'agm_yt_import' );
 	$url = esc_url_raw( wp_unslash( $_POST['url'] ?? '' ) );
 	parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $q );
-	$n   = agm_yt_import_playlist( $q['list'] ?? '' );
+	$n   = empty( $q['list'] ) && agm_yt_id( $url ) ? agm_yt_add_video( $url ) : agm_yt_import_playlist( $q['list'] ?? '' );
 	$msg = is_wp_error( $n ) ? $n->get_error_message() : sprintf( 'Đã thêm %d video.', $n );
 	wp_safe_redirect( add_query_arg( 'agm_msg', rawurlencode( $msg ), admin_url( 'edit.php?post_type=podcast&page=agm-yt-import' ) ) );
 	exit;
