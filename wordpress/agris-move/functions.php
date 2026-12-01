@@ -23,6 +23,7 @@ require get_template_directory() . '/inc/export.php';
 require get_template_directory() . '/inc/meeting-bg.php';
 require get_template_directory() . '/inc/editor.php';
 require get_template_directory() . '/inc/patterns.php';
+require get_template_directory() . '/inc/popup.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
