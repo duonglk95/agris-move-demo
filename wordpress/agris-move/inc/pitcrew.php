@@ -6,12 +6,12 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const AGM_ROLES    = array( 'Booth tiếp sức', 'Hậu cần', 'Chụp ảnh / quay', 'Giao lưu, tiết mục' );
+const AGM_ROLES    = array( 'Trạm sạc năng lượng', 'Hậu cần', 'Chụp ảnh / quay', 'Giao lưu, tiết mục' );
 const AGM_PIT_STAT = array( 'wait' => 'Chờ ban tổ chức chọn', 'yes' => 'Được chọn', 'no' => 'Chưa được chọn lần này' );
 
 /** Tours: [ key => [ name, from, to ] ] from the Customizer lines "Tên | dd/mm | dd/mm". */
 function agm_pit_tours() {
-	$raw = get_theme_mod( 'agm_pit_tours_v2', "Tuyến 1: Campuchia – Tây Ninh (KSK → TTCS → ATN → Trạm Nông vụ) | 25/12 | 27/12\nTuyến 2: Phan Rang – Ninh Hòa (PRS → NHS) | 28/12 | 30/12\nTuyến 3: Gia Lai (AGL) | 28/12 | 31/12" );
+	$raw = get_theme_mod( 'agm_pit_tours_v2', "Tuyến 1: Campuchia – Tây Ninh | 25/12 | 27/12\nTuyến 2: Phan Rang – Ninh Hòa | 28/12 | 30/12\nTuyến 3: Gia Lai | 28/12 | 31/12" );
 	$out = array();
 	foreach ( array_filter( array_map( 'trim', explode( "\n", $raw ) ) ) as $i => $line ) {
 		$p = array_map( 'trim', explode( '|', $line ) );
@@ -33,7 +33,7 @@ add_action( 'init', function () {
 
 add_action( 'customize_register', function ( $wp ) {
 	$wp->add_section( 'agm_pit', array( 'title' => 'Trạm sạc năng lượng', 'priority' => 46 ) );
-	$wp->add_setting( 'agm_pit_tours_v2', array( 'default' => "Tuyến 1: Campuchia – Tây Ninh (KSK → TTCS → ATN → Trạm Nông vụ) | 25/12 | 27/12\nTuyến 2: Phan Rang – Ninh Hòa (PRS → NHS) | 28/12 | 30/12\nTuyến 3: Gia Lai (AGL) | 28/12 | 31/12", 'sanitize_callback' => 'sanitize_textarea_field' ) );
+	$wp->add_setting( 'agm_pit_tours_v2', array( 'default' => "Tuyến 1: Campuchia – Tây Ninh | 25/12 | 27/12\nTuyến 2: Phan Rang – Ninh Hòa | 28/12 | 30/12\nTuyến 3: Gia Lai | 28/12 | 31/12", 'sanitize_callback' => 'sanitize_textarea_field' ) );
 	$wp->add_control( 'agm_pit_tours_v2', array( 'type' => 'textarea', 'section' => 'agm_pit', 'label' => 'Các tour', 'description' => 'Mỗi dòng một tour: Tên | ngày đi | ngày về. Đổi tên được, đừng đổi thứ tự dòng khi đã có người đăng ký.' ) );
 	$wp->add_setting( 'agm_pit_deadline', array( 'default' => '2026-12-08', 'sanitize_callback' => 'sanitize_text_field' ) );
 	$wp->add_control( 'agm_pit_deadline', array( 'type' => 'date', 'section' => 'agm_pit', 'label' => 'Hạn đăng ký (hết ngày này)' ) );
