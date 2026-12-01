@@ -69,7 +69,7 @@ while ( have_posts() ) : the_post();
         foreach ( $pics as $i => $x ) { $rows[ $i % 2 ][] = $x; }
         foreach ( $rows as $ri => $row ) : if ( ! $row ) { continue; } while ( count( $row ) < 6 ) { $row = array_merge( $row, $row ); } ?>
     </div>
-    <div class="ph-row<?php echo $ri ? ' rev' : ''; ?>"><div class="ph-track">
+    <div class="ph-row<?php echo $ri ? ' rev' : ''; ?>"><div class="ph-track" style="animation-duration:<?php echo (int) ( count( $row ) * ( $ri ? 8 : 7 ) ); ?>s">
       <?php foreach ( array_merge( $row, $row ) as $k => $x ) : $tag = $x[2] ? 'a' : 'span'; ?>
       <<?php echo $tag; // phpcs:ignore ?> class="ph-item"<?php echo $x[2] ? ' href="' . esc_url( $x[2] ) . '"' : ''; ?><?php echo $k >= count( $row ) ? ' aria-hidden="true" tabindex="-1"' : ''; ?>><img src="<?php echo esc_url( $x[0] ); ?>" alt="<?php echo esc_attr( $x[1] ); ?>" loading="lazy"></<?php echo $tag; // phpcs:ignore ?>>
       <?php endforeach; ?>
