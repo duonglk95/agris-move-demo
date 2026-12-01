@@ -60,8 +60,9 @@ add_action( 'wp_enqueue_scripts', function () {
 /* Tab icon + tab title: "AgriS Move | Create Forward" on the home page, "Trang | AgriS Move" elsewhere. */
 function agm_favicon_links() {
 	if ( has_site_icon() ) { return; }
-	printf( '<link rel="icon" type="image/png" sizes="32x32" href="%1$s"><link rel="icon" type="image/png" sizes="512x512" href="%2$s"><link rel="apple-touch-icon" href="%3$s">' . "\n",
-		esc_url( agm_img( 'favicon-32.png' ) ), esc_url( agm_img( 'favicon-512.png' ) ), esc_url( agm_img( 'favicon-180.png' ) ) );
+	$u = function ( $f ) { return esc_url( add_query_arg( 'v', agm_asset_ver( '/assets/img/' . $f ), agm_img( $f ) ) ); }; // versioned so browsers drop an old cached icon
+	printf( '<link rel="icon" type="image/png" sizes="32x32" href="%1$s"><link rel="shortcut icon" type="image/png" href="%1$s"><link rel="icon" type="image/png" sizes="512x512" href="%2$s"><link rel="apple-touch-icon" href="%3$s">' . "\n",
+		$u( 'favicon-32.png' ), $u( 'favicon-512.png' ), $u( 'favicon-180.png' ) );
 }
 add_action( 'wp_head', 'agm_favicon_links', 2 );
 add_action( 'admin_head', 'agm_favicon_links' );
