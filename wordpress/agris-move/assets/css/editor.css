@@ -1,0 +1,16 @@
+/* Block editor canvas: looks like the published article. */
+:root { --green:#007a3d; --deep:#0b5d34; --navy:#0f2b4c; --ink:#23423a; --mint:#eaf5ee; --line:#d5e5da; }
+.editor-styles-wrapper { font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif; font-size: 17px; line-height: 1.75; color: var(--ink); background: #fbfdfb; }
+.editor-styles-wrapper .wp-block { max-width: 820px; }
+.editor-styles-wrapper .wp-block[data-align="wide"] { max-width: 1100px; }
+.editor-styles-wrapper .wp-block[data-align="full"] { max-width: none; }
+.editor-styles-wrapper .editor-post-title__input, .editor-styles-wrapper .wp-block-post-title { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 42px); line-height: 1.2; color: var(--deep); }
+.editor-styles-wrapper h1, .editor-styles-wrapper h2, .editor-styles-wrapper h3, .editor-styles-wrapper h4 { font-family: "Montserrat", sans-serif; line-height: 1.25; }
+.editor-styles-wrapper h2 { font-size: 28px; color: var(--deep); }
+.editor-styles-wrapper h3 { font-size: 21px; color: var(--navy); }
+.editor-styles-wrapper a { color: var(--green); }
+.editor-styles-wrapper img { border-radius: 14px; }
+.editor-styles-wrapper blockquote:not(.wp-block-pullquote blockquote) { padding: 14px 20px; border-left: 4px solid var(--green); background: var(--mint); border-radius: 0 14px 14px 0; }
+.editor-styles-wrapper .wp-block-button__link { background: var(--green); border-radius: 999px; font-weight: 700; padding: 12px 24px; }
+.editor-styles-wrapper .wp-block-button.is-style-outline .wp-block-button__link { background: transparent; color: var(--green); border: 2px solid var(--green); }
+.editor-styles-wrapper figcaption { font-size: 14px; color: #5f7a72; text-align: center; }

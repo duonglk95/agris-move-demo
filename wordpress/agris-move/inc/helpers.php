@@ -282,9 +282,10 @@ function agm_news_url() {
 /** One news card (same look as the homepage "Bản tin MOVE" cards). */
 function agm_news_card( $p, $delay = '' ) {
 	$cats = array_values( array_filter( get_the_category( $p->ID ), function ( $c ) { return (int) $c->term_id !== (int) get_option( 'default_category' ); } ) );
-	$img  = has_post_thumbnail( $p ) ? get_the_post_thumbnail_url( $p, 'agm-card' ) : agm_img( 'demo-news-1.jpg' );
+	$img  = has_post_thumbnail( $p ) ? get_the_post_thumbnail_url( $p, 'large' ) : agm_img( 'demo-news-1.jpg' );
 	$url  = get_permalink( $p );
-	printf( '<article%s><a class="thumb card" href="%s" aria-label="%s"><img alt="" loading="lazy" src="%s">%s</a><time datetime="%s">%s</time><h3>%s</h3><a class="more" href="%s">Xem thêm %s</a></article>',
+	$fy   = function_exists( 'agm_focus_y' ) ? agm_focus_y( $p->ID ) : 50;
+	printf( '<article%s><a class="thumb card" href="%s" aria-label="%s"><img alt="" loading="lazy" src="%s" style="object-position:50%% ' . (int) $fy . '%%">%s</a><time datetime="%s">%s</time><h3>%s</h3><a class="more" href="%s">Xem thêm %s</a></article>',
 		$delay !== '' ? ' data-rv="' . esc_attr( $delay ) . '"' : '', esc_url( $url ), esc_attr( get_the_title( $p ) ), esc_url( $img ),
 		$cats ? '<span class="chip">' . esc_html( $cats[0]->name ) . '</span>' : '', esc_attr( get_the_date( 'Y-m-d', $p ) ), esc_html( get_the_date( 'd/m/Y', $p ) ),
 		esc_html( get_the_title( $p ) ), esc_url( $url ), agm_arrow() ); // phpcs:ignore
