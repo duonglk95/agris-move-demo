@@ -201,3 +201,21 @@ function agm_postcard_photos() {
 	if ( $contest ) { $out = array_merge( $out, array_map( 'agm_entry_data', agm_entries( $contest[0], 'love' ) ) ); }
 	return array_values( array_filter( $out, function ( $p ) { return ! empty( $p['raw'] ); } ) );
 }
+
+/* ---------- one-off import of award photos (admin only) ---------- */
+add_action( 'wp_ajax_agm_import_award', function () {
+	check_ajax_referer( 'wp_rest', 'nonce' );
+	if ( ! current_user_can( 'manage_options' ) ) { wp_send_json_error( 'cap', 403 ); }
+	$att    = absint( $_POST['att'] ?? 0 );
+	$pos    = absint( $_POST['pos'] ?? 0 );
+	$title  = sanitize_text_field( wp_unslash( $_POST['title'] ?? '' ) );
+	$author = sanitize_text_field( wp_unslash( $_POST['author'] ?? '' ) );
+	$prize  = sanitize_text_field( wp_unslash( $_POST['prize'] ?? '' ) );
+	$page   = get_posts( array( 'post_type' => 'page', 'meta_key' => '_wp_page_template', 'meta_value' => 'page-contest.php', 'numberposts' => 1, 'fields' => 'ids' ) );
+	if ( ! $att || ! $title || ! $page ) { wp_send_json_error( 'input' ); }
+	$id = wp_insert_post( array( 'post_type' => 'anh_du_thi', 'post_status' => 'publish', 'post_title' => $title, 'post_date' => wp_date( 'Y-m-d H:i:s', time() - $pos * 60 ) ) );
+	if ( ! $id || is_wp_error( $id ) ) { wp_send_json_error( 'insert' ); }
+	set_post_thumbnail( $id, $att );
+	foreach ( array( '_agm_page' => $page[0], '_agm_raw' => $att, '_agm_author' => $author, '_agm_center' => $prize, '_agm_place' => $prize ) as $k => $v ) { update_post_meta( $id, $k, $v ); }
+	wp_send_json_success( $id );
+} );
