@@ -1066,3 +1066,6 @@ a.pop-row:hover .pop-go, a.pop-row:focus-visible .pop-go { transform: translateX
 }
 @media (prefers-reduced-motion: reduce) { .pop[open], .pop-abi { animation: none; } }
 .pop-t small .ev-dot { width: 8px; height: 8px; flex: none; }
+
+/* Homepage news: one clear "all posts" button, set apart from the per-card text links */
+.news-all { display: flex; justify-content: center; margin-top: 18px; padding-top: 28px; border-top: 1px solid var(--line, #dbe9e0); }
