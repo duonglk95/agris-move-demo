@@ -29,7 +29,7 @@ add_action( 'init', function () {
 		'trich-dan' => array( 'Trích dẫn nổi bật', 'Một câu nói của anh chị em AgriS-ers kèm người nói.',
 			'<!-- wp:quote --><blockquote class="wp-block-quote"><!-- wp:paragraph --><p>Câu nói đáng nhớ của AgriS-er.</p><!-- /wp:paragraph --><cite>Họ tên, đơn vị</cite></blockquote><!-- /wp:quote -->' ),
 		'hop-luu-y' => array( 'Hộp lưu ý nền mint', 'Khung nền xanh nhạt để nhấn một thông tin cần đọc kỹ.',
-			'<!-- wp:group {"backgroundColor":"mint","layout":{"type":"constrained"}} --><div class="wp-block-group has-mint-background-color has-background">' . $h2( 'Cần lưu ý' ) . $p( 'Nội dung cần nhấn mạnh.' ) . '</div><!-- /wp:group -->' ),
+			'<!-- wp:group {"backgroundColor":"agris-mint","layout":{"type":"constrained"}} --><div class="wp-block-group has-agris-mint-background-color has-background">' . $h2( 'Cần lưu ý' ) . $p( 'Nội dung cần nhấn mạnh.' ) . '</div><!-- /wp:group -->' ),
 		'nut-keu-goi' => array( 'Nút kêu gọi hành động', 'Một nút dẫn tới form đăng ký, bài liên quan hoặc tài liệu.',
 			$p( 'Một câu dẫn ngắn trước nút.' ) . '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button">Đăng ký ngay</a></div><!-- /wp:button --></div><!-- /wp:buttons -->' ),
 	);
