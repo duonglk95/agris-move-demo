@@ -1,0 +1,70 @@
+/* Christmas mode (hidden gem on the Townhall page) */
+.th-abi { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.xm-wig { animation: xmWig .45s ease; transform-origin: 50% 90%; }
+@keyframes xmWig { 0%, 100% { transform: rotate(0) scale(1); } 30% { transform: rotate(-7deg) scale(1.04); } 65% { transform: rotate(5deg) scale(1.02); } }
+
+html.xmas body { background: radial-gradient(120% 90% at 50% 0%, #0f4a36 0%, #072a20 55%, #03150f 100%) fixed; transition: background .8s; }
+html.xmas .th-page .page-title, html.xmas .th-page .lede, html.xmas .th-page .lede * { color: #f4fff8; }
+html.xmas .th-page .th-abi { filter: drop-shadow(0 0 22px rgba(255, 211, 92, .45)); animation: xmBob 3.4s ease-in-out infinite; }
+@keyframes xmBob { 50% { transform: translateY(-8px); } }
+html.xmas .th-page .btn { background: linear-gradient(135deg, #e0313f, #b3142a); box-shadow: 0 14px 26px -12px rgba(224, 49, 63, .8); }
+html.xmas .th-page .th-form { box-shadow: 0 0 0 1.5px rgba(255, 211, 92, .55), 0 30px 60px -30px rgba(0, 0, 0, .7); }
+
+.xm-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+.xm-lights { position: fixed; left: 0; right: 0; top: 0; height: 34px; display: flex; justify-content: space-around; pointer-events: none; z-index: 70; }
+.xm-lights::before { content: ""; position: absolute; left: -2%; right: -2%; top: -14px; height: 30px; border-bottom: 2px solid #17382d; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.xm-lights i { position: relative; top: 11px; width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--c); box-shadow: 0 0 12px 3px var(--c); animation: xmTw 1.7s ease-in-out infinite; }
+.xm-lights i:nth-child(odd) { top: 16px; }
+@keyframes xmTw { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+.xm-fab { position: fixed; right: 18px; bottom: 18px; z-index: 65; border: 0; cursor: pointer; padding: 14px 20px; border-radius: 999px; font: 700 15px/1 var(--body, sans-serif); color: #fff; background: linear-gradient(135deg, #e0313f, #b3142a); box-shadow: 0 0 0 2px rgba(255, 211, 92, .7), 0 16px 30px -10px rgba(0, 0, 0, .6); animation: xmPulse 2.4s ease-in-out infinite; }
+.xm-fab[hidden] { display: none; }
+@keyframes xmPulse { 50% { transform: translateY(-3px) scale(1.04); } }
+
+.xm-card { border: 0; padding: 0; width: min(500px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border-radius: 26px; color: #3a2a22; overflow: auto;
+  background: radial-gradient(120% 80% at 50% 0%, #fffdf6, #fff3da); box-shadow: 0 0 0 3px #e0313f, 0 0 0 7px #fff3da, 0 0 0 9px #17794a, 0 40px 90px -20px rgba(0, 0, 0, .75); }
+.xm-card::backdrop { background: rgba(2, 20, 14, .6); backdrop-filter: blur(2px); }
+.xm-card[open] { animation: xmIn .6s cubic-bezier(.2, .9, .3, 1.15); }
+@keyframes xmIn { from { opacity: 0; transform: translateY(26px) scale(.9) rotate(-2deg); } }
+.xm-card.is-flying { overflow: visible; background: transparent; box-shadow: none; }
+.xm-card.is-flying::backdrop { background: rgba(2, 20, 14, .45); }
+.xm-sparks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.xm-sparks b { position: absolute; width: var(--s); height: var(--s); background: radial-gradient(circle, #fff 0 18%, #ffd35c 19% 40%, transparent 42%); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: xmSp 2.6s ease-in-out infinite; }
+@keyframes xmSp { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(90deg); } }
+.xm-x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; color: #b3142a; cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .5); }
+.xm-x svg { width: 17px; height: 17px; }
+.xm-pane { position: relative; padding: 34px clamp(20px, 5vw, 34px) 26px; display: grid; gap: 12px; }
+.xm-pane[hidden] { display: none; }
+.xm-kicker { margin: 0; font: 700 13px/1.2 var(--body, sans-serif); color: #17794a; letter-spacing: .02em; }
+.xm-card h2 { margin: 0; font: 800 clamp(22px, 5.5vw, 28px)/1.2 var(--head, 'Montserrat', sans-serif); color: #b3142a; padding-right: 30px; }
+.xm-sub { margin: 0; font: 500 15px/1.5 var(--body, sans-serif); color: #5a4638; }
+.xm-card form { display: grid; gap: 12px; margin-top: 4px; }
+.xm-card label { display: grid; gap: 6px; font: 700 14px/1.2 var(--body, sans-serif); color: #3a2a22; }
+.xm-card label small { font-weight: 600; color: #9a8573; margin-left: 6px; }
+.xm-card input, .xm-card textarea { font: 500 16px/1.4 var(--body, sans-serif); padding: 12px 14px; border-radius: 12px; border: 1.5px solid #ecd9b8; background: #fff; color: #3a2a22; width: 100%; box-sizing: border-box; resize: vertical; }
+.xm-card input:focus, .xm-card textarea:focus { outline: 0; border-color: #17794a; box-shadow: 0 0 0 3px rgba(23, 121, 74, .18); }
+.xm-hp { position: absolute !important; left: -9999px; width: 1px !important; height: 1px; opacity: 0; }
+.xm-msg { margin: 0; font: 600 14px/1.4 var(--body, sans-serif); color: #b4232a; }
+.xm-send { border: 0; cursor: pointer; padding: 15px 22px; border-radius: 999px; font: 700 16px/1 var(--body, sans-serif); color: #fff; background: linear-gradient(135deg, #e0313f, #b3142a); box-shadow: 0 14px 24px -12px rgba(179, 20, 42, .85); transition: transform .2s; }
+.xm-send:hover { transform: translateY(-2px); } .xm-send:disabled { opacity: .6; cursor: wait; }
+.xm-note { margin: 0; text-align: center; font: 500 12.5px/1.3 var(--body, sans-serif); color: #9a8573; }
+.xm-code { margin: 0; text-align: center; font: 800 34px/1.1 var(--head, 'Montserrat', sans-serif); letter-spacing: .06em; color: #17794a; padding: 14px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 2px #ffd35c; }
+.xm-done { text-align: center; }
+.xm-done .xm-send { justify-self: center; }
+
+/* the envelope */
+.xm-fly { min-height: 300px; place-items: center; padding: 0; }
+.xm-env { position: relative; width: 190px; height: 128px; opacity: 0; transform: scale(.6); transition: opacity .4s, transform .5s cubic-bezier(.2, .9, .3, 1.3); filter: drop-shadow(0 0 18px rgba(255, 211, 92, .7)); perspective: 600px; }
+.xm-env.in { opacity: 1; transform: scale(1); }
+.xm-env .xm-body { position: absolute; inset: 0; border-radius: 8px; background: linear-gradient(160deg, #d6283a, #9e1226); z-index: 2; }
+.xm-env .xm-letter { position: absolute; left: 14px; right: 14px; top: -34px; height: 96px; border-radius: 6px; background: repeating-linear-gradient(#fffdf6 0 17px, #f1e3c4 17px 18px); z-index: 1; transition: transform .6s cubic-bezier(.5, 0, .3, 1); box-shadow: 0 0 0 1px #ecd9b8; }
+.xm-env.drop .xm-letter { transform: translateY(46px); }
+.xm-env .xm-flap { position: absolute; left: 0; right: 0; top: 0; height: 66px; z-index: 3; background: linear-gradient(180deg, #b3142a, #8d0f20); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; transform: rotateX(180deg); transition: transform .5s ease-in; }
+.xm-env.shut .xm-flap { transform: rotateX(0); z-index: 4; }
+.xm-env.go { transition: transform 1.3s cubic-bezier(.5, 0, .9, .4), opacity 1.3s ease-in; transform: translate(40px, -75vh) rotate(-14deg) scale(.35); opacity: 0; }
+
+@media (max-width: 560px) { .xm-fab { left: 12px; right: 12px; bottom: 12px; text-align: center; } }
+@media (prefers-reduced-motion: reduce) {
+  html.xmas .th-page .th-abi, .xm-fab, .xm-lights i, .xm-sparks b, .xm-wig, .xm-card[open] { animation: none; }
+  .xm-env, .xm-env .xm-letter, .xm-env .xm-flap { transition: none; }
+}
