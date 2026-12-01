@@ -196,7 +196,7 @@ add_action( 'wp_enqueue_scripts', function () {
 // Old address (/pit-crew/) → the renamed Trạm sạc page.
 add_action( 'template_redirect', function () {
 	if ( is_404() && false !== strpos( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), 'pit-crew' ) ) {
-		$p = get_pages( array( 'meta_key' => '_wp_page_template', 'meta_value' => 'page-pitcrew.php', 'number' => 1 ) );
+		$p = get_posts( array( 'post_type' => 'page', 'meta_key' => '_wp_page_template', 'meta_value' => 'page-pitcrew.php', 'numberposts' => 1 ) );
 		if ( $p ) { wp_safe_redirect( get_permalink( $p[0] ), 301 ); exit; }
 	}
 } );
