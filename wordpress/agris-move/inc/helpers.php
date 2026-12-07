@@ -10,6 +10,13 @@ function agm_img( $file ) {
 	return get_template_directory_uri() . '/assets/img/' . $file;
 }
 
+/** While Trạm sạc registration is paused, its "Mở đăng ký" event is left out of every event list. */
+function agm_event_hidden( $id ) {
+	if ( ! function_exists( 'agm_pit_paused' ) || ! agm_pit_paused() ) { return false; }
+	$pg = (int) get_post_meta( $id, '_agm_page', true );
+	return $pg && 'page-pitcrew.php' === get_page_template_slug( $pg );
+}
+
 /** Events still to come (or happening today), in the shape site.js expects. */
 function agm_upcoming_events() {
 	$q = new WP_Query( array(
@@ -28,6 +35,7 @@ function agm_upcoming_events() {
 	) );
 	$out = array();
 	foreach ( $q->posts as $p ) {
+		if ( agm_event_hidden( $p->ID ) ) { continue; }
 		$ev = array(
 			'at'    => get_post_meta( $p->ID, '_agm_at', true ),
 			'title' => get_the_title( $p ),
@@ -128,7 +136,7 @@ function agm_event_groups() {
 	$out = array( 'live' => array(), 'soon' => array() );
 	foreach ( get_posts( array( 'post_type' => 'su_kien', 'post_status' => 'publish', 'numberposts' => 100 ) ) as $p ) {
 		$at = get_post_meta( $p->ID, '_agm_at', true );
-		if ( ! $at ) { continue; }
+		if ( ! $at || agm_event_hidden( $p->ID ) ) { continue; }
 		$start = ( new DateTime( $at, $tz ) )->getTimestamp();
 		$end_s = get_post_meta( $p->ID, '_agm_end', true );
 		if ( $end_s ) {
