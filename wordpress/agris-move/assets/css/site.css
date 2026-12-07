@@ -1039,9 +1039,9 @@ a.evx-row.is-live:hover .evx-go { animation-play-state: paused; }
 .th-abi { width: clamp(220px, 26vw, 340px); margin-top: 24px; } @media (max-width: 860px) { .th-abi { width: 160px; } }
 
 /* ---- Homepage popup (ABI nhắc hoạt động đang diễn ra) ---- */
-.pop { border: 0; padding: 0; width: min(560px, calc(100vw - 32px)); border-radius: 26px; background: linear-gradient(165deg, #ffffff 0%, var(--mint) 100%); color: var(--ink); box-shadow: 0 40px 80px -30px rgba(7, 54, 32, .55); overflow: visible; }
-.pop::backdrop { background: rgba(6, 38, 26, .55); backdrop-filter: blur(3px); }
-.pop[open] { animation: popIn .5s cubic-bezier(.2, .9, .3, 1.2); }
+dialog.pop { border: 0; padding: 0; width: min(560px, calc(100vw - 32px)); border-radius: 26px; background: linear-gradient(165deg, #ffffff 0%, var(--mint) 100%); color: var(--ink); box-shadow: 0 40px 80px -30px rgba(7, 54, 32, .55); overflow: visible; }
+dialog.pop::backdrop { background: rgba(6, 38, 26, .55); backdrop-filter: blur(3px); }
+dialog.pop[open] { animation: popIn .5s cubic-bezier(.2, .9, .3, 1.2); }
 @keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(.96); } }
 .pop-x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; color: var(--green); cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 14px -8px rgba(11, 93, 52, .6); z-index: 2; }
 .pop-x svg { width: 18px; height: 18px; }
@@ -1060,12 +1060,12 @@ a.pop-row:hover .pop-go, a.pop-row:focus-visible .pop-go { transform: translateX
 .pop-act { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .pop-later { background: none; border: 0; padding: 6px 2px; font: 600 14px/1 var(--body, sans-serif); color: #5b7a6c; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 560px) {
-  .pop { margin-top: 90px; }
+  dialog.pop { margin-top: 90px; }
   .pop-abi { left: 50%; top: -86px; width: 118px; margin-left: -59px; }
   .pop-body { padding: 44px 20px 22px; }
   .pop-body h2 { margin-right: 0; text-align: center; font-size: 19px; }
 }
-@media (prefers-reduced-motion: reduce) { .pop[open], .pop-abi { animation: none; } }
+@media (prefers-reduced-motion: reduce) { dialog.pop[open], .pop-abi { animation: none; } }
 .pop-t small .ev-dot { width: 8px; height: 8px; flex: none; }
 
 /* Homepage news: one clear "all posts" button, set apart from the per-card text links */
