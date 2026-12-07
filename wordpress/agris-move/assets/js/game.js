@@ -33,6 +33,19 @@
     }
   })();
 
+  /* ---------- full screen (real API, or a fixed overlay where the browser has none, e.g. iPhone) ---------- */
+  var fsb = $('gm-fs'), root = document.documentElement;
+  function pseudo(on) { stage.classList.toggle('gm-full', on); root.classList.toggle('gm-lock', on); setTimeout(fit, 60); }
+  function inFull() { return document.fullscreenElement === stage || stage.classList.contains('gm-full'); }
+  fsb.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (inFull()) { if (document.fullscreenElement) document.exitFullscreen(); pseudo(false); return; }
+    var go = stage.requestFullscreen ? stage.requestFullscreen() : null;
+    if (go && go.then) { go.then(function () { root.classList.add('gm-lock'); try { screen.orientation.lock('landscape').catch(function () {}); } catch (x) {} setTimeout(fit, 60); }).catch(function () { pseudo(true); }); } else { pseudo(true); }
+  });
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) { root.classList.remove('gm-lock'); try { screen.orientation.unlock(); } catch (x) {} } setTimeout(fit, 60); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && stage.classList.contains('gm-full')) pseudo(false); });
+
   /* ---------- input ---------- */
   var held = false;
   function jump() { if (state === 'run' && P.g) { P.vy = -780; P.g = false; P.sq = 0; } }
@@ -40,7 +53,7 @@
     if ((e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') && state === 'run') { e.preventDefault(); if (!held) jump(); held = true; }
   });
   addEventListener('keyup', function (e) { if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') held = false; });
-  stage.addEventListener('pointerdown', function (e) { if (state === 'run' && !e.target.closest('.gm-ov')) { jump(); held = true; } });
+  stage.addEventListener('pointerdown', function (e) { if (state === 'run' && !e.target.closest('.gm-ov') && !e.target.closest('.gm-fs')) { jump(); held = true; } });
   addEventListener('pointerup', function () { held = false; });
   stage.style.touchAction = 'none';
 

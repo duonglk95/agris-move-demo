@@ -16,6 +16,7 @@ while ( have_posts() ) : the_post();
         <div class="gm-stage" id="gm-stage">
           <canvas id="gm-canvas" width="900" height="360" aria-label="Màn chơi: ABI chở mía vượt chướng ngại về nhà máy" role="img"></canvas>
           <div class="gm-hud" aria-live="off"><span id="gm-score">0</span><small>tấn mía · <span id="gm-best">0</span> cao nhất</small></div>
+          <button type="button" class="gm-fs" id="gm-fs" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <div class="gm-ov" id="gm-start">
             <h2>Đưa mía về nhà máy</h2>
             <p>Bấm, chạm màn hình hoặc nhấn phím cách để ABI nhảy qua chướng ngại. Càng xa, càng nhiều tấn mía về nhà máy.</p>
