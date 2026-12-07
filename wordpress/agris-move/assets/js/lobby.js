@@ -105,6 +105,15 @@
   var W = 0, H = 0, sc = 1, cx = 0, cy = 0, dpr = 1;
   function fit() { var r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); sc = Math.max(W / MW, H / MH); }
   fit(); addEventListener('resize', fit);
+  var root = document.documentElement;
+  function pseudo(on) { stage.classList.toggle('lb-full', on); root.classList.toggle('lb-lock', on); setTimeout(fit, 60); }
+  $('lb-fs').addEventListener('click', function () {
+    if (document.fullscreenElement === stage || stage.classList.contains('lb-full')) { if (document.fullscreenElement) document.exitFullscreen(); pseudo(false); return; }
+    var go = stage.requestFullscreen ? stage.requestFullscreen() : null;
+    if (go && go.then) { go.then(function () { root.classList.add('lb-lock'); try { screen.orientation.lock('landscape').catch(function () {}); } catch (x) {} setTimeout(fit, 60); }).catch(function () { pseudo(true); }); } else { pseudo(true); }
+  });
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) { root.classList.remove('lb-lock'); try { screen.orientation.unlock(); } catch (x) {} } setTimeout(fit, 60); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && stage.classList.contains('lb-full')) pseudo(false); });
   function toWorld(px, py) { return { x: px / sc + cx, y: py / sc + cy }; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 

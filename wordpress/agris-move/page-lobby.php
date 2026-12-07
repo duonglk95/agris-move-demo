@@ -13,6 +13,7 @@ while ( have_posts() ) : the_post();
       <div class="lede"><?php the_content(); ?></div>
       <div class="lb-stage" id="lb-stage">
         <canvas id="lb-canvas" aria-label="Sảnh AgriS MOVE: bản đồ từ vùng nguyên liệu qua nhà máy đến thị trường" role="img"></canvas>
+        <button type="button" class="lb-fs" id="lb-fs" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         <div class="lb-zones" aria-hidden="true"><span>Vùng nguyên liệu</span><span>Nhà máy</span><span>Thị trường</span></div>
         <div class="lb-card" id="lb-card" role="dialog" aria-label="Tương tác với đồng đội" hidden>
           <button type="button" class="lb-x" id="lb-x" aria-label="Đóng">&times;</button>
