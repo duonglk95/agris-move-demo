@@ -14,11 +14,14 @@ while ( have_posts() ) : the_post();
       <div class="lb-stage" id="lb-stage">
         <canvas id="lb-canvas" aria-label="Sảnh AgriS MOVE: bản đồ từ vùng nguyên liệu qua nhà máy đến thị trường" role="img"></canvas>
         <div class="lb-zones" aria-hidden="true"><span>Vùng nguyên liệu</span><span>Nhà máy</span><span>Thị trường</span></div>
-        <button type="button" class="btn lb-enter" id="lb-enter" hidden></button>
-        <form class="lb-chat" id="lb-chat" autocomplete="off" hidden>
-          <input id="lb-say" maxlength="80" placeholder="Nhập lời chào rồi nhấn Enter" aria-label="Chat">
-          <button class="btn" type="submit">Gửi</button>
-        </form>
+        <div class="lb-card" id="lb-card" role="dialog" aria-label="Tương tác với đồng đội" hidden>
+          <button type="button" class="lb-x" id="lb-x" aria-label="Đóng">&times;</button>
+          <p class="lb-hi" id="lb-hi"></p>
+          <p class="lb-sub">Rủ bạn ấy đến khu vực nào để hỗ trợ?</p>
+          <div class="lb-go" id="lb-go"></div>
+          <button type="button" class="btn ghost" id="lb-msg-open">Nói thông điệp</button>
+          <form id="lb-msg" autocomplete="off" hidden><input id="lb-say" maxlength="80" placeholder="Gửi một thông điệp ngắn" aria-label="Thông điệp"><button class="btn" type="submit">Gửi</button></form>
+        </div>
         <div class="lb-ov" id="lb-pick">
           <h2>Chọn nhân vật của bạn</h2>
           <form id="lb-who" novalidate>
@@ -29,7 +32,7 @@ while ( have_posts() ) : the_post();
           </form>
         </div>
       </div>
-      <p class="lb-help">Di chuyển bằng phím mũi tên / WASD hoặc bấm vào bản đồ. Đến gần cổng để vào chơi. Bản thử: chưa có người chơi thật, các bạn đi dạo là nhân vật mẫu.</p>
+      <p class="lb-help">Di chuyển bằng phím mũi tên / WASD hoặc bấm vào bản đồ. Bấm vào cổng để đi tới và vào chơi luôn. Bấm vào một nhân vật để chào và rủ đi cùng. Bản thử: chưa có người chơi thật, các bạn đi dạo là nhân vật mẫu.</p>
     </div>
   </section>
 </main>
