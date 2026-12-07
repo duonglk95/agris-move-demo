@@ -99,13 +99,13 @@
   /* ---------- draw ---------- */
   function drawEnt(en, mine) {
     var im = imgs[en.skin]; if (!im || !im.naturalWidth) return;
-    var k = .82 + .3 * (en.y - Y0) / (Y1 - Y0), h = SPR * k, w = h * im.naturalWidth / im.naturalHeight, bob = en.walk ? Math.abs(Math.sin(en.walk)) * 5 : Math.sin(tm * 2.4 + en.x) * 1.2;
+    var spr = Math.max(SPR, 105 / sc), u = Math.min(2.6, Math.max(1, 1 / sc)), k = .82 + .3 * (en.y - Y0) / (Y1 - Y0), h = spr * k, w = h * im.naturalWidth / im.naturalHeight, bob = en.walk ? Math.abs(Math.sin(en.walk)) * 5 : Math.sin(tm * 2.4 + en.x) * 1.2;
     ctx.fillStyle = 'rgba(20,50,20,.25)'; ctx.beginPath(); ctx.ellipse(en.x, en.y, w * .32, h * .07, 0, 0, 6.3); ctx.fill();
     ctx.save(); ctx.translate(en.x, en.y - bob); ctx.scale(en.face, 1); ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore();
-    ctx.font = '700 13px Montserrat, sans-serif'; ctx.textAlign = 'center';
-    var tw = ctx.measureText(en.name).width + 14, ty = en.y - h - bob - 6;
-    ctx.fillStyle = mine ? 'rgba(11,93,52,.92)' : 'rgba(0,0,0,.55)'; rr(en.x - tw / 2, ty - 16, tw, 20, 10); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(en.name, en.x, ty - 2);
-    if (en.say) { ctx.font = '600 13px Montserrat, sans-serif'; var bw = Math.min(220, ctx.measureText(en.say).width + 20), by = ty - 52; ctx.fillStyle = '#fff'; rr(en.x - bw / 2, by, bw, 30, 12); ctx.fill(); ctx.beginPath(); ctx.moveTo(en.x - 6, by + 30); ctx.lineTo(en.x, by + 38); ctx.lineTo(en.x + 6, by + 30); ctx.fill(); ctx.fillStyle = '#123'; ctx.fillText(en.say.length > 28 ? en.say.slice(0, 27) + '…' : en.say, en.x, by + 20); }
+    ctx.font = '700 ' + 13 * u + 'px Montserrat, sans-serif'; ctx.textAlign = 'center';
+    var tw = ctx.measureText(en.name).width + 14 * u, ty = en.y - h - bob - 6 * u;
+    ctx.fillStyle = mine ? 'rgba(11,93,52,.92)' : 'rgba(0,0,0,.55)'; rr(en.x - tw / 2, ty - 16 * u, tw, 20 * u, 10 * u); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(en.name, en.x, ty - 2 * u);
+    if (en.say) { ctx.font = '600 ' + 13 * u + 'px Montserrat, sans-serif'; var bw = Math.min(220 * u, ctx.measureText(en.say).width + 20 * u), by = ty - 52 * u; ctx.fillStyle = '#fff'; rr(en.x - bw / 2, by, bw, 30 * u, 12 * u); ctx.fill(); ctx.beginPath(); ctx.moveTo(en.x - 6 * u, by + 30 * u); ctx.lineTo(en.x, by + 38 * u); ctx.lineTo(en.x + 6 * u, by + 30 * u); ctx.fill(); ctx.fillStyle = '#123'; ctx.fillText(en.say.length > 28 ? en.say.slice(0, 27) + '…' : en.say, en.x, by + 20 * u); }
   }
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function draw() {
@@ -115,8 +115,8 @@
       var pul = 1 + Math.sin(tm * 3) * .06, on = !!p.url;
       ctx.strokeStyle = on ? 'rgba(255,214,64,.95)' : 'rgba(255,255,255,.7)'; ctx.fillStyle = on ? 'rgba(255,214,64,.28)' : 'rgba(255,255,255,.16)'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.ellipse(p.x, p.y, 70 * pul, 28 * pul, 0, 0, 6.3); ctx.fill(); ctx.stroke();
-      ctx.font = '800 15px Montserrat, sans-serif'; ctx.textAlign = 'center'; var tw = ctx.measureText(p.label).width + 20;
-      ctx.fillStyle = on ? '#0b5d34' : 'rgba(0,0,0,.55)'; rr(p.x - tw / 2, p.y - 62, tw, 26, 13); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(p.label, p.x, p.y - 44);
+      var u = Math.min(2.6, Math.max(1, 1 / sc)); ctx.font = '800 ' + 15 * u + 'px Montserrat, sans-serif'; ctx.textAlign = 'center'; var tw = ctx.measureText(p.label).width + 20 * u;
+      ctx.fillStyle = on ? '#0b5d34' : 'rgba(0,0,0,.55)'; rr(p.x - tw / 2, p.y - 36 * u - 26 * u, tw, 26 * u, 13 * u); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(p.label, p.x, p.y - 36 * u - 8 * u);
     });
     if (P) { ents = bots.concat([P]).sort(function (a, b) { return a.y - b.y; }); ents.forEach(function (e) { drawEnt(e, e === P); }); }
   }
