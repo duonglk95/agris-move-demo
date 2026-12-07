@@ -20,7 +20,8 @@ function agm_pit_tours() {
 	return $out;
 }
 function agm_pit_deadline() { return get_theme_mod( 'agm_pit_deadline', '2026-12-08' ); }
-function agm_pit_open() { return current_time( 'Y-m-d' ) <= agm_pit_deadline(); }
+function agm_pit_paused() { return (bool) get_theme_mod( 'agm_pit_paused', true ); }
+function agm_pit_open() { return ! agm_pit_paused() && current_time( 'Y-m-d' ) <= agm_pit_deadline(); }
 function agm_pit_count() { return (int) wp_count_posts( 'pit_crew' )->private; }
 
 add_action( 'init', function () {
@@ -35,6 +36,8 @@ add_action( 'customize_register', function ( $wp ) {
 	$wp->add_section( 'agm_pit', array( 'title' => 'Trạm sạc năng lượng', 'priority' => 46 ) );
 	$wp->add_setting( 'agm_pit_tours_v2', array( 'default' => "Tuyến 1: Campuchia – Tây Ninh | 25/12 | 27/12\nTuyến 2: Phan Rang – Ninh Hòa | 28/12 | 30/12\nTuyến 3: Gia Lai | 28/12 | 31/12", 'sanitize_callback' => 'sanitize_textarea_field' ) );
 	$wp->add_control( 'agm_pit_tours_v2', array( 'type' => 'textarea', 'section' => 'agm_pit', 'label' => 'Các tour', 'description' => 'Mỗi dòng một tour: Tên | ngày đi | ngày về. Đổi tên được, đừng đổi thứ tự dòng khi đã có người đăng ký.' ) );
+	$wp->add_setting( 'agm_pit_paused', array( 'default' => true, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
+	$wp->add_control( 'agm_pit_paused', array( 'type' => 'checkbox', 'section' => 'agm_pit', 'label' => 'Tạm dừng mở đăng ký (ẩn form, hiện thông báo)' ) );
 	$wp->add_setting( 'agm_pit_deadline', array( 'default' => '2026-12-08', 'sanitize_callback' => 'sanitize_text_field' ) );
 	$wp->add_control( 'agm_pit_deadline', array( 'type' => 'date', 'section' => 'agm_pit', 'label' => 'Hạn đăng ký (hết ngày này)' ) );
 } );
@@ -73,7 +76,7 @@ function agm_pit_submit() {
 	check_ajax_referer( 'agm_pit', 'nonce' );
 	$row = agm_pit_identity();
 	if ( $old = agm_pit_find( $row->msnv ) ) { wp_send_json_success( array( 'again' => true ) + agm_pit_payload( $old ) ); }
-	if ( ! agm_pit_open() ) { wp_send_json_error( array( 'message' => 'Đã hết hạn đăng ký Trạm sạc năng lượng.' ), 400 ); }
+	if ( ! agm_pit_open() ) { wp_send_json_error( array( 'message' => agm_pit_paused() ? 'Đăng ký Trạm sạc năng lượng đang tạm dừng.' : 'Đã hết hạn đăng ký Trạm sạc năng lượng.' ), 400 ); }
 	$tours  = array_values( array_intersect( array_map( 'sanitize_key', (array) ( $_POST['tours'] ?? array() ) ), array_keys( agm_pit_tours() ) ) );
 	$center = sanitize_text_field( wp_unslash( $_POST['center'] ?? '' ) );
 	$roles  = array_values( array_intersect( array_map( 'sanitize_text_field', wp_unslash( (array) ( $_POST['roles'] ?? array() ) ) ), AGM_ROLES ) );

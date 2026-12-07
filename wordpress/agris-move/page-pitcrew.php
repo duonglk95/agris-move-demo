@@ -13,7 +13,7 @@ while ( have_posts() ) : the_post();
     <div class="in pit pit-wrap">
       <div class="pit-art"><img src="<?php echo esc_url( agm_img( 'abi-pitcrew-tractor.webp' ) ); ?>" alt="" aria-hidden="true"></div>
       <div class="pit-main">
-      <?php if ( ! $open ) : ?><div class="tk-form"><h2>Đã đóng đăng ký</h2><p class="tk-note">Cảm ơn bạn đã quan tâm. Ban tổ chức sẽ báo kết quả tới những bạn đã đăng ký.</p></div><?php endif; ?>
+      <?php if ( ! $open ) : ?><div class="tk-form"><?php if ( agm_pit_paused() ) : ?><h2>Tạm dừng mở đăng ký</h2><p class="tk-note">Ban tổ chức sẽ thông báo khi mở lại. Cảm ơn bạn đã quan tâm.</p><?php else : ?><h2>Đã đóng đăng ký</h2><p class="tk-note">Cảm ơn bạn đã quan tâm. Ban tổ chức sẽ báo kết quả tới những bạn đã đăng ký.</p><?php endif; ?></div><?php endif; ?>
       <form class="tk-form st-form" data-pit<?php echo $open ? '' : ' hidden'; ?>>
         <label>Họ và tên<input name="name" required autocomplete="name"></label>
         <label>Email công ty<input name="email" type="email" required autocomplete="email" inputmode="email"><small class="pit-hint" data-email-hint hidden></small></label>
