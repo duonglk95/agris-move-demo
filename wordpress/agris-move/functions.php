@@ -26,6 +26,7 @@ require get_template_directory() . '/inc/patterns.php';
 require get_template_directory() . '/inc/popup.php';
 require get_template_directory() . '/inc/xmas.php';
 require get_template_directory() . '/inc/game.php';
+require get_template_directory() . '/inc/lobby.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
