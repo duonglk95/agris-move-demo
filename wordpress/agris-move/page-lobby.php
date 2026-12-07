@@ -25,7 +25,7 @@ while ( have_posts() ) : the_post();
         <div class="lb-ov" id="lb-pick">
           <h2>Chọn nhân vật của bạn</h2>
           <form id="lb-who" novalidate>
-            <div class="lb-skins" id="lb-skins"></div>
+            <div class="lb-car"><button type="button" class="lb-arr" id="lb-prev" aria-label="Nhân vật trước">&lsaquo;</button><div class="lb-skins" id="lb-skins"></div><button type="button" class="lb-arr" id="lb-next" aria-label="Nhân vật tiếp theo">&rsaquo;</button></div><div class="lb-dots" id="lb-dots" aria-hidden="true"></div>
             <label>Tên hiển thị<input name="name" maxlength="24" autocomplete="nickname" required></label>
             <p class="lb-err" id="lb-err" role="status" hidden></p>
             <button class="btn" type="submit">Vào sảnh</button>

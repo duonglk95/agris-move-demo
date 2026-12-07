@@ -35,6 +35,16 @@
     i.type = 'radio'; i.name = 'skin'; i.value = k.id; if (k.id === me.skin) i.checked = true;
     im.src = k.img; im.alt = ''; t.textContent = k.label; sp.appendChild(im); sp.appendChild(t); l.appendChild(i); l.appendChild(sp); box.appendChild(l);
   });
+  var dots = $('lb-dots'), radios = box.querySelectorAll('input');
+  L.skins.forEach(function () { dots.appendChild(document.createElement('i')); });
+  function cur() { return Math.max(0, Math.min(L.skins.length - 1, Math.round(box.scrollLeft / box.clientWidth))); }
+  function sync() { var i = cur(); radios[i].checked = true; [].forEach.call(dots.children, function (d, n) { d.className = n === i ? 'on' : ''; }); }
+  function go(i) { box.scrollTo({ left: i * box.clientWidth, behavior: 'smooth' }); }
+  box.addEventListener('scroll', sync);
+  $('lb-prev').addEventListener('click', function () { go(Math.max(0, cur() - 1)); });
+  $('lb-next').addEventListener('click', function () { go(Math.min(L.skins.length - 1, cur() + 1)); });
+  box.addEventListener('click', function (e) { var l = e.target.closest('label'); if (l) { var i = [].indexOf.call(box.children, l); if (i >= 0) go(i); } });
+  setTimeout(function () { var i = Math.max(0, L.skins.map(function (k) { return k.id; }).indexOf(me.skin)); box.scrollLeft = i * box.clientWidth; sync(); }, 0);
   var who = $('lb-who'); who.name.value = me.name;
   who.addEventListener('submit', function (e) {
     e.preventDefault();
