@@ -106,6 +106,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_localize_script( 'agm-game', 'AGG', array(
 		'ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'agm_game' ), 'centers' => AGM_CENTERS,
 		'questions' => agm_game_questions(), 'top' => agm_game_top(), 'abi' => agm_img( 'abi.png' ),
+		'art' => agm_img( 'game/' ), 'v' => agm_asset_ver( '/assets/img/game/abi-run.webp' ) . agm_asset_ver( '/assets/img/game/obstacles.webp' ),
 	) );
 }, 20 );
 
