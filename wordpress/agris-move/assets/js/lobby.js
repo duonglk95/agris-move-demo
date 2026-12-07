@@ -4,7 +4,7 @@
   if (!L || !cv) return;
   var $ = function (id) { return document.getElementById(id); };
   var ctx = cv.getContext('2d'), stage = $('lb-stage');
-  var MW = 1916, MH = 821, X0 = 40, X1 = 1850, Y0 = 450, Y1 = 790, SPEED = 270, SPR = 150;
+  var MW = 1916, MH = 821, X0 = 40, X1 = 1460, Y0 = 450, Y1 = 740, SPEED = 270, SPR = 150;
   var LS = 'agm_lobby', me = { name: '', skin: 'agri' };
   try { var s = JSON.parse(localStorage.getItem(LS) || '{}'); me.name = s.name || ''; me.skin = s.skin || 'agri'; } catch (e) {}
   if (!me.name) { try { me.name = (JSON.parse(localStorage.getItem('agm_game') || '{}').name) || ''; } catch (e) {} }
@@ -17,15 +17,18 @@
   var PORTALS = [
     { id: 'agri', x: 270, y: 650, r: 110, label: 'Game mía', btn: 'Vào chơi: Đưa mía về nhà máy', url: L.game },
     { id: 'pro',  x: 1000, y: 585, r: 110, label: 'Nhà máy', btn: 'Khu nhà máy: sắp mở', url: '' },
-    { id: 'comm', x: 1560, y: 700, r: 110, label: 'Thị trường', btn: 'Khu thị trường: sắp mở', url: '' }
+    { id: 'comm', x: 1400, y: 665, r: 110, label: 'Thị trường', btn: 'Khu thị trường: sắp mở', url: '' }
   ];
 
   /* ---------- people ---------- */
+  /* Lowest point (map y) the feet may reach at each x, so characters never walk into the foreground foliage or the market stalls. */
+  var EDGE = [[0, 610], [200, 610], [260, 690], [500, 695], [650, 725], [1000, 740], [1100, 720], [1250, 690], [1400, 700], [1460, 715]];
+  function maxY(x) { for (var i = 1; i < EDGE.length; i++) { if (x <= EDGE[i][0]) { var a = EDGE[i - 1], b = EDGE[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } } return EDGE[EDGE.length - 1][1]; }
   var P = null, bots = [], ents = [];
   function mk(name, skin, x, y, bot) { return { name: name, skin: skin, x: x, y: y, tx: null, ty: null, say: '', st: 0, face: 1, walk: 0, bot: !!bot, nx: 0 }; }
   var HI = ['Chào cả nhà!', 'Mía năm nay ngọt lắm', 'Ai chơi game mía không?', 'Vào vụ thôi!', 'Hello AgriS-er'];
   function addBots() {
-    bots = [mk('Bạn Mía (mẫu)', 'agri', 420, 700, 1), mk('Kỹ sư Hex (mẫu)', 'pro', 1050, 640, 1), mk('Cô Chợ (mẫu)', 'comm', 1500, 620, 1)];
+    bots = [mk('Bạn Mía (mẫu)', 'agri', 420, 640, 1), mk('Kỹ sư Hex (mẫu)', 'pro', 1050, 640, 1), mk('Cô Chợ (mẫu)', 'comm', 1380, 600, 1)];
   }
 
   /* ---------- pick screen ---------- */
@@ -51,7 +54,7 @@
     var n = who.name.value.trim(), sk = (who.querySelector('input[name=skin]:checked') || {}).value, er = $('lb-err');
     if (n.length < 2) { er.textContent = 'Bạn nhập tên hiển thị (ít nhất 2 ký tự) nhé.'; er.hidden = false; return; }
     me.name = n; me.skin = sk || 'agri'; try { localStorage.setItem(LS, JSON.stringify(me)); } catch (x) {}
-    P = mk(me.name, me.skin, 180, 620); addBots(); $('lb-pick').hidden = true; stage.focus && stage.focus();
+    P = mk(me.name, me.skin, 180, 590); addBots(); $('lb-pick').hidden = true; stage.focus && stage.focus();
   });
 
   /* ---------- input ---------- */
@@ -73,7 +76,7 @@
     if (hit) { openCard(hit); return; }
     closeCard(); goal = null;
     for (i = 0; i < PORTALS.length; i++) { var p = PORTALS[i]; if (Math.hypot(w.x - p.x, (w.y - p.y) * 1.8) < 95) { goal = p; P.tx = p.x; P.ty = p.y; return; } }
-    P.tx = clamp(w.x, X0, X1); P.ty = clamp(w.y, Y0, Y1);
+    P.tx = clamp(w.x, X0, X1); P.ty = clamp(w.y, Y0, maxY(P.tx));
   });
 
   /* ---------- meeting a teammate ---------- */
@@ -124,7 +127,7 @@
     if (ctl) { dx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0); dy = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0); }
     if (!dx && !dy && en.tx != null) { var ax = en.tx - en.x, ay = en.ty - en.y, d = Math.hypot(ax, ay); if (d < 6) { en.tx = null; } else { dx = ax / d; dy = ay / d; } }
     var m = Math.hypot(dx, dy);
-    if (m) { dx /= m; dy /= m; en.x = clamp(en.x + dx * SPEED * dt, X0, X1); en.y = clamp(en.y + dy * SPEED * dt, Y0, Y1); if (dx) en.face = dx > 0 ? 1 : -1; en.walk += dt * 10; } else { en.walk = 0; }
+    if (m) { dx /= m; dy /= m; en.x = clamp(en.x + dx * SPEED * dt, X0, X1); en.y = clamp(en.y + dy * SPEED * dt, Y0, maxY(en.x)); if (dx) en.face = dx > 0 ? 1 : -1; en.walk += dt * 10; } else { en.walk = 0; }
     if (en.st > 0) { en.st -= dt; if (en.st <= 0) en.say = ''; }
   }
   function update(dt) {
@@ -133,7 +136,7 @@
     step(P, dt, true);
     bots.forEach(function (b) {
       b.nx -= dt; if (b.hold > 0) b.hold -= dt;
-      if (b.nx <= 0 && !(b.hold > 0)) { b.nx = 2 + Math.random() * 4; if (Math.random() < .7) { b.tx = clamp(b.x + (Math.random() - .5) * 420, X0, X1); b.ty = clamp(b.y + (Math.random() - .5) * 200, Y0, Y1); } if (Math.random() < .25) { b.say = HI[Math.floor(Math.random() * HI.length)]; b.st = 4; } }
+      if (b.nx <= 0 && !(b.hold > 0)) { b.nx = 2 + Math.random() * 4; if (Math.random() < .7) { b.tx = clamp(b.x + (Math.random() - .5) * 420, X0, X1); b.ty = clamp(b.y + (Math.random() - .5) * 200, Y0, maxY(b.tx)); } if (Math.random() < .25) { b.say = HI[Math.floor(Math.random() * HI.length)]; b.st = 4; } }
       step(b, dt * .55, false);
     });
     near = null; PORTALS.forEach(function (p) { if (Math.hypot(P.x - p.x, (P.y - p.y) * 1.6) < p.r) near = p; });
